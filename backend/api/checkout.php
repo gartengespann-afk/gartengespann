@@ -90,14 +90,28 @@ if (
     api_json(['message' => 'Vérifiez les informations de commande et votre panier.'], 422);
 }
 
-if (
-    !filter_var($orderEmailFrom, FILTER_VALIDATE_EMAIL) ||
-    !filter_var($orderEmailReplyTo, FILTER_VALIDATE_EMAIL) ||
-    $bankAccountHolder === '' ||
-    $bankIban === '' ||
-    $bankBic === ''
-) {
-    api_json(['message' => 'La configuration de l’e-mail bancaire est incomplète.'], 500);
+$emailConfiguration = [
+    'ORDER_EMAIL_FROM' => $orderEmailFrom,
+    'ORDER_EMAIL_REPLY_TO' => $orderEmailReplyTo,
+    'BANK_ACCOUNT_HOLDER' => $bankAccountHolder,
+    'BANK_IBAN' => $bankIban,
+    'BANK_BIC' => $bankBic,
+];
+$missingConfiguration = [];
+foreach ($emailConfiguration as $key => $value) {
+    $invalidEmail = (
+        ($key === 'ORDER_EMAIL_FROM' || $key === 'ORDER_EMAIL_REPLY_TO')
+        && !filter_var($value, FILTER_VALIDATE_EMAIL)
+    );
+    if ($value === '' || $invalidEmail) {
+        $missingConfiguration[] = $key;
+    }
+}
+if ($missingConfiguration !== []) {
+    api_json([
+        'message' => 'La configuration de l’e-mail bancaire est incomplète.',
+        'missingVariables' => $missingConfiguration,
+    ], 500);
 }
 
 $pdo = api_db();

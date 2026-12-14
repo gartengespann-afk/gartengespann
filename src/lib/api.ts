@@ -39,6 +39,13 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   }
 
   if (!response.ok) {
+    const missingVariables =
+      typeof payload === "object" &&
+      payload !== null &&
+      "missingVariables" in payload &&
+      Array.isArray(payload.missingVariables)
+        ? payload.missingVariables.filter((key): key is string => typeof key === "string")
+        : [];
     const message =
       typeof payload === "object" &&
       payload !== null &&
@@ -46,7 +53,11 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
       typeof payload.message === "string"
         ? payload.message
         : "La requête n'a pas pu aboutir.";
-    throw new Error(message);
+    throw new Error(
+      missingVariables.length > 0
+        ? `${message} Variables manquantes : ${missingVariables.join(", ")}`
+        : message,
+    );
   }
 
   return payload as T;

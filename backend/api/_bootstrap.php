@@ -11,8 +11,17 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 
 function api_env(string $key): string
 {
-    $value = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
-    return is_string($value) ? trim($value) : '';
+    $values = [
+        $_ENV[$key] ?? null,
+        $_SERVER[$key] ?? null,
+        getenv($key),
+    ];
+    foreach ($values as $value) {
+        if (is_string($value) && trim($value) !== '') {
+            return trim($value);
+        }
+    }
+    return '';
 }
 
 // Charge le .env placé à la racine du projet ou à la racine du site déployé.

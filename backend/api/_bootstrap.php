@@ -9,6 +9,12 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
+function api_env(string $key): string
+{
+    $value = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
+    return is_string($value) ? trim($value) : '';
+}
+
 // Charge le .env placé à la racine du projet ou à la racine du site déployé.
 $envPaths = [
     dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . '.env',
@@ -22,31 +28,28 @@ foreach ($envPaths as $candidate) {
     }
 }
 
-if ($envPath === null) {
-    error_log('Configuration manquante : le fichier .env est introuvable.');
-    api_json(['message' => 'Le service est momentanément indisponible.'], 500);
-}
+if ($envPath !== null) {
+    foreach (file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
+            continue;
+        }
 
-foreach (file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
-    $line = trim($line);
-    if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
-        continue;
-    }
-
-    [$key, $value] = explode('=', $line, 2);
-    $key = trim($key);
-    $value = trim($value);
-    if (strlen($value) >= 2 && (($value[0] === '"' && substr($value, -1) === '"') || ($value[0] === "'" && substr($value, -1) === "'"))) {
-        $value = substr($value, 1, -1);
-    }
-    if ($key !== '') {
-        $_ENV[$key] = $value;
+        [$key, $value] = explode('=', $line, 2);
+        $key = trim($key);
+        $value = trim($value);
+        if (strlen($value) >= 2 && (($value[0] === '"' && substr($value, -1) === '"') || ($value[0] === "'" && substr($value, -1) === "'"))) {
+            $value = substr($value, 1, -1);
+        }
+        if ($key !== '') {
+            $_ENV[$key] = $value;
+        }
     }
 }
 
 // Autorise uniquement l'origine de développement configurée pour le front.
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigin = $_ENV['FRONTEND_ORIGIN'] ?? '';
+$allowedOrigin = api_env('FRONTEND_ORIGIN');
 header('Vary: Origin');
 if ($origin !== '' && $allowedOrigin !== '' && hash_equals($allowedOrigin, $origin)) {
     header('Access-Control-Allow-Origin: ' . $allowedOrigin);
@@ -71,11 +74,11 @@ function api_db(): PDO
         return $pdo;
     }
 
-    $host = $_ENV['DB_HOST'] ?? '';
-    $port = $_ENV['DB_PORT'] ?? '3306';
-    $name = $_ENV['DB_NAME'] ?? '';
-    $user = $_ENV['DB_USER'] ?? '';
-    $password = $_ENV['DB_PASSWORD'] ?? '';
+    $host = api_env('DB_HOST');
+    $port = api_env('DB_PORT') ?: '3306';
+    $name = api_env('DB_NAME');
+    $user = api_env('DB_USER');
+    $password = api_env('DB_PASSWORD');
     if ($host === '' || $name === '' || $user === '') {
         error_log('Configuration de base de données incomplète.');
         api_json(['message' => 'Le service est momentanément indisponible.'], 500);

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/_bootstrap.php';
+require_once __DIR__ . '/_smtp.php';
 
 function checkout_env(string $key): string
 {
@@ -43,15 +44,13 @@ function checkout_send_order_email(
         . '<p>Merci pour votre confiance, à très vite ! 💙</p>'
         . '</body></html>';
 
-    $headers = [
-        'From: GARTEN-GESPANN <' . $from . '>',
-        'Reply-To: ' . $replyTo,
-        'MIME-Version: 1.0',
-        'Content-Type: text/html; charset=UTF-8',
-        'X-Mailer: PHP/' . PHP_VERSION,
-    ];
-
-    return mail($email, $subject, $body, implode("\r\n", $headers));
+    try {
+        smtp_send_authenticated($email, $from, $replyTo, $subject, $body);
+        return true;
+    } catch (Throwable $error) {
+        error_log('Erreur SMTP pour la commande #' . $orderId . ' : ' . $error->getMessage());
+        return false;
+    }
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';

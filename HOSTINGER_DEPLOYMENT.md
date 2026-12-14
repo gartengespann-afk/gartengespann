@@ -4,10 +4,10 @@ Ce projet peut conserver TanStack Start comme application Node.js et utiliser l'
 
 ## Préparer la configuration
 
-1. Copiez `.env.example` vers `.env` à la racine du projet. Ne publiez jamais ce fichier.
-2. Dans `.env`, renseignez `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` et `DB_PASSWORD` avec les valeurs affichées dans hPanel pour la base créée. Ne mettez jamais ces identifiants dans une variable `VITE_*`.
+1. Vous pouvez soit copier `.env.example` vers `.env` à la racine du projet, soit renseigner les mêmes variables directement dans l’environnement d’application Hostinger. Avec les variables Hostinger, aucun fichier `.env` n’est nécessaire. Ne publiez jamais `.env`.
+2. Dans `.env` ou dans les variables d’environnement Hostinger, renseignez `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` et `DB_PASSWORD` avec les valeurs affichées dans hPanel pour la base créée. Ne mettez jamais ces identifiants dans une variable `VITE_*`.
 3. Pour une API servie sur le même domaine sous `/api`, `VITE_API_BASE_URL` peut être vide. Si le formulaire Hostinger exige une valeur, indiquez seulement l'origine publique (par exemple `https://example.com`), sans slash final ni `/api`. Les chemins de requête contiennent déjà `/api/...`. Cette variable est intégrée au JavaScript au moment du build.
-4. Remplacez `FRONTEND_ORIGIN` par l'origine publique exacte, par exemple `https://example.com`, sans slash final. Renseignez ensuite `ORDER_EMAIL_FROM`, `ORDER_EMAIL_REPLY_TO` et les coordonnées bancaires utilisées dans l'e-mail de confirmation. Toutes ces variables restent uniquement côté serveur.
+4. Remplacez `FRONTEND_ORIGIN` par l'origine publique exacte, par exemple `https://example.com`, sans slash final. Renseignez ensuite `ORDER_EMAIL_FROM`, `ORDER_EMAIL_REPLY_TO`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_ENCRYPTION` et les coordonnées bancaires utilisées dans l'e-mail de confirmation. Toutes ces variables restent uniquement côté serveur. Pour Hostinger, utilisez généralement `smtp.hostinger.com`, le port `587` avec `SMTP_ENCRYPTION=tls`, ou le port `465` avec `SMTP_ENCRYPTION=ssl`.
 5. Dans les variables d'environnement de l'application Hostinger, ajoutez `HOSTINGER_BUILD=1`. Cette variable n'est pas secrète ; elle permet au script de build de sélectionner le preset Node malgré le wrapper Lovable.
 
 ## Construire et démarrer l'application Node

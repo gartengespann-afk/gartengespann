@@ -56,7 +56,8 @@ function smtp_send_authenticated(
     string $from,
     string $replyTo,
     string $subject,
-    string $htmlBody
+    string $htmlBody,
+    string $textBody
 ): void {
     $host = smtp_env('SMTP_HOST');
     $port = filter_var(smtp_env('SMTP_PORT') ?: '587', FILTER_VALIDATE_INT);
@@ -124,19 +125,31 @@ function smtp_send_authenticated(
         smtp_command($stream, 'DATA', [354]);
 
         $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+        $boundary = '=_GARTEN_GESPANN_' . bin2hex(random_bytes(12));
+        $hostname = gethostname() ?: 'localhost';
+        $messageId = '<' . time() . '.' . bin2hex(random_bytes(8)) . '@' . $hostname . '>';
         $headers = [
             'From: GARTEN-GESPANN <' . $from . '>',
             'To: <' . $to . '>',
             'Reply-To: <' . $replyTo . '>',
             'Subject: ' . $encodedSubject,
+            'Date: ' . gmdate('D, d M Y H:i:s O'),
+            'Message-ID: ' . $messageId,
             'MIME-Version: 1.0',
-            'Content-Type: text/html; charset=UTF-8',
-            'Content-Transfer-Encoding: base64',
+            'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
             'X-Mailer: GARTEN-GESPANN',
         ];
+        $plainPart = '--' . $boundary . "\r\n"
+            . "Content-Type: text/plain; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: base64\r\n\r\n"
+            . rtrim(chunk_split(base64_encode($textBody), 76, "\r\n")) . "\r\n";
+        $htmlPart = '--' . $boundary . "\r\n"
+            . "Content-Type: text/html; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: base64\r\n\r\n"
+            . rtrim(chunk_split(base64_encode($htmlBody), 76, "\r\n")) . "\r\n";
         $message = implode("\r\n", $headers) . "\r\n\r\n"
-            . rtrim(chunk_split(base64_encode($htmlBody), 76, "\r\n"));
-        $message = str_replace(["\r\n.\r\n", "\n"], ["\r\n..\r\n", "\r\n"], $message);
+            . $plainPart . $htmlPart . '--' . $boundary . "--\r\n";
+        $message = preg_replace('/(^|\r\n)\./', '$1..', $message) ?? $message;
 
         smtp_write($stream, $message . "\r\n.\r\n");
         smtp_expect($stream, [250]);

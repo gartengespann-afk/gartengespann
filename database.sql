@@ -48,9 +48,6 @@ CREATE TABLE IF NOT EXISTS orders (
   phone VARCHAR(40) NULL,
   notes TEXT NULL,
   status VARCHAR(32) NOT NULL DEFAULT 'pending',
-  stripe_session_id VARCHAR(255) NULL,
-  stripe_payment_intent_id VARCHAR(255) NULL,
-  paid_at DATETIME NULL,
   total_eur DECIMAL(10,2) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -59,7 +56,6 @@ CREATE TABLE IF NOT EXISTS orders (
   KEY idx_orders_status_created (status, created_at),
   KEY idx_orders_email (email),
   CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL,
-  KEY idx_orders_stripe_session (stripe_session_id),
   CONSTRAINT chk_orders_total CHECK (total_eur >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

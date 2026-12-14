@@ -3,6 +3,57 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/_bootstrap.php';
 
+function checkout_env(string $key): string
+{
+    $value = $_ENV[$key] ?? getenv($key);
+    return is_string($value) ? trim($value) : '';
+}
+
+function checkout_send_order_email(
+    string $email,
+    int $orderId,
+    float $totalEur,
+    string $from,
+    string $replyTo,
+    string $accountHolder,
+    string $iban,
+    string $bic,
+    string $bankName
+): bool {
+    $esc = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $bankNameHtml = $bankName !== '' ? '<div><strong>Banque :</strong> ' . $esc($bankName) . '</div>' : '';
+    $subject = 'Votre commande #' . $orderId . ' – coordonnées bancaires';
+    $body = '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
+        . '<title>' . $esc($subject) . '</title></head><body style="font-family:Arial,sans-serif;color:#1f2937">'
+        . '<h1>🎉 Merci pour votre commande !</h1>'
+        . '<p>Votre commande #' . $orderId . ' a bien été enregistrée, mais elle n\'est pas encore finalisée.</p>'
+        . '<h2>Dernière étape : effectuez votre virement</h2>'
+        . '<p>Nous vous envoyons nos coordonnées bancaires ci-dessous. Effectuez le virement pour que nous puissions préparer et expédier votre commande.</p>'
+        . '<div style="border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:20px 0">'
+        . '<div><strong>Titulaire :</strong> ' . $esc($accountHolder) . '</div>'
+        . '<div><strong>IBAN :</strong> ' . $esc($iban) . '</div>'
+        . '<div><strong>BIC :</strong> ' . $esc($bic) . '</div>'
+        . $bankNameHtml
+        . '<div><strong>Montant :</strong> ' . number_format($totalEur, 2, ',', ' ') . ' €</div>'
+        . '<div><strong>Référence :</strong> Commande #' . $orderId . '</div>'
+        . '</div>'
+        . '<p>Une fois le paiement reçu, nous traitons votre commande immédiatement.</p>'
+        . '<p>Pour que vos articles soient réservés, nous vous conseillons de régler dans les plus brefs délais.</p>'
+        . '<p>Si vous avez une question, contactez-nous à ' . $esc($replyTo) . '.</p>'
+        . '<p>Merci pour votre confiance, à très vite ! 💙</p>'
+        . '</body></html>';
+
+    $headers = [
+        'From: GARTEN-GESPANN <' . $from . '>',
+        'Reply-To: ' . $replyTo,
+        'MIME-Version: 1.0',
+        'Content-Type: text/html; charset=UTF-8',
+        'X-Mailer: PHP/' . PHP_VERSION,
+    ];
+
+    return mail($email, $subject, $body, implode("\r\n", $headers));
+}
+
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method !== 'POST') {
     header('Allow: POST');
@@ -21,6 +72,12 @@ $country = trim((string) ($input['country'] ?? ''));
 $phone = trim((string) ($input['phone'] ?? ''));
 $notes = trim((string) ($input['notes'] ?? ''));
 $items = $input['items'] ?? null;
+$orderEmailFrom = checkout_env('ORDER_EMAIL_FROM');
+$orderEmailReplyTo = checkout_env('ORDER_EMAIL_REPLY_TO');
+$bankAccountHolder = checkout_env('BANK_ACCOUNT_HOLDER');
+$bankIban = checkout_env('BANK_IBAN');
+$bankBic = checkout_env('BANK_BIC');
+$bankName = checkout_env('BANK_NAME');
 
 if (
     !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254 ||
@@ -33,6 +90,16 @@ if (
     !is_array($items) || count($items) === 0 || count($items) > 100
 ) {
     api_json(['message' => 'Vérifiez les informations de commande et votre panier.'], 422);
+}
+
+if (
+    !filter_var($orderEmailFrom, FILTER_VALIDATE_EMAIL) ||
+    !filter_var($orderEmailReplyTo, FILTER_VALIDATE_EMAIL) ||
+    $bankAccountHolder === '' ||
+    $bankIban === '' ||
+    $bankBic === ''
+) {
+    api_json(['message' => 'La configuration de l’e-mail bancaire est incomplète.'], 500);
 }
 
 $pdo = api_db();
@@ -124,6 +191,22 @@ try {
         ]);
     }
 
+    if (!checkout_send_order_email(
+        $email,
+        $orderId,
+        $totalEur,
+        $orderEmailFrom,
+        $orderEmailReplyTo,
+        $bankAccountHolder,
+        $bankIban,
+        $bankBic,
+        $bankName
+    )) {
+        $pdo->rollBack();
+        error_log('Impossible d’envoyer l’e-mail bancaire pour la commande #' . $orderId . '.');
+        api_json(['message' => 'La commande n’a pas pu être finalisée car l’e-mail n’a pas pu être envoyé.'], 500);
+    }
+
     $pdo->commit();
 } catch (Throwable $error) {
     if ($pdo->inTransaction()) {
@@ -133,131 +216,8 @@ try {
     api_json(['message' => 'La commande n’a pas pu être enregistrée. Réessayez plus tard.'], 500);
 }
 
-$frontendOrigin = rtrim((string) ($_ENV['FRONTEND_ORIGIN'] ?? ''), '/');
-$orderIdPlaceholder = (string) $orderId;
-$successUrl = str_replace('{ORDER_ID}', $orderIdPlaceholder, trim((string) ($_ENV['PAYMENT_SUCCESS_URL'] ?? '')));
-$cancelUrl = str_replace('{ORDER_ID}', $orderIdPlaceholder, trim((string) ($_ENV['PAYMENT_CANCEL_URL'] ?? '')));
-if ($successUrl === '' && $frontendOrigin !== '') {
-    $successUrl = $frontendOrigin . '/payment-success?order=' . $orderId . '&session_id={CHECKOUT_SESSION_ID}';
-} elseif ($successUrl !== '' && strpos($successUrl, '{CHECKOUT_SESSION_ID}') === false && strpos($successUrl, 'session_id=') === false) {
-    $successUrl .= (strpos($successUrl, '?') === false ? '?' : '&') . 'session_id={CHECKOUT_SESSION_ID}';
-}
-if ($cancelUrl === '' && $frontendOrigin !== '') {
-    $cancelUrl = $frontendOrigin . '/checkout?payment=cancelled&order=' . $orderId;
-}
-if ($successUrl === '' || $cancelUrl === '') {
-    api_json(['message' => 'Configuration de paiement incomplète (URL de retour). Vérifiez FRONTEND_ORIGIN.'], 500);
-}
-
-$fallbackPaymentUrl = str_replace(
-    '{ORDER_ID}',
-    $orderIdPlaceholder,
-    trim((string) ($_ENV['PAYMENT_FALLBACK_URL'] ?? ''))
-);
-$stripeSecretKey = trim((string) ($_ENV['STRIPE_SECRET_KEY'] ?? $_ENV['PAYMENT_API_KEY'] ?? ''));
-
-if ($stripeSecretKey === '') {
-    $paymentUrl = $fallbackPaymentUrl !== ''
-        ? $fallbackPaymentUrl
-        : ($frontendOrigin !== '' ? $frontendOrigin . '/account?payment=pending&order=' . $orderId : '');
-    if ($paymentUrl === '') {
-        api_json(['message' => 'Commande enregistrée, mais aucune URL de redirection de paiement n’est disponible.'], 500);
-    }
-    api_json([
-        'orderId' => $orderId,
-        'paymentUrl' => $paymentUrl,
-        'paymentConfigured' => false,
-    ]);
-}
-
-$stripeFields = [
-    'mode' => 'payment',
-    'success_url' => $successUrl,
-    'cancel_url' => $cancelUrl,
-    'client_reference_id' => (string) $orderId,
-    'customer_email' => $email,
-    'line_items[0][quantity]' => '1',
-    'line_items[0][price_data][currency]' => 'eur',
-    'line_items[0][price_data][unit_amount]' => (string) ((int) round($totalEur * 100)),
-    'line_items[0][price_data][product_data][name]' => 'Commande #' . $orderId,
-    'metadata[order_id]' => (string) $orderId,
-];
-
-$ch = curl_init('https://api.stripe.com/v1/checkout/sessions');
-if ($ch === false) {
-    error_log('Impossible d’initialiser cURL pour Stripe.');
-    api_json(['message' => 'La redirection vers le paiement est momentanément indisponible.'], 500);
-}
-
-$curlOptions = [
-    CURLOPT_POST => true,
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT => 30,
-    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $stripeSecretKey],
-    CURLOPT_POSTFIELDS => http_build_query($stripeFields),
-];
-
-$caInfo = trim((string) ini_get('curl.cainfo'));
-$openSslCa = trim((string) ini_get('openssl.cafile'));
-if ($caInfo === '' && $openSslCa === '') {
-    $caCandidates = array_filter([
-        'C:\wamp64\bin\apache\apache2.4.66.1\bin\curl-ca-bundle.crt',
-        'C:\wamp64\apps\phpmyadmin5.2.3\vendor\composer\ca-bundle\res\cacert.pem',
-    ]);
-    $phpBinDir = defined('PHP_BINARY') ? dirname((string) PHP_BINARY) : '';
-    if ($phpBinDir !== '') {
-        $caCandidates[] = $phpBinDir . DIRECTORY_SEPARATOR . 'extras' . DIRECTORY_SEPARATOR . 'ssl' . DIRECTORY_SEPARATOR . 'cacert.pem';
-        $caCandidates[] = $phpBinDir . DIRECTORY_SEPARATOR . 'cacert.pem';
-    }
-    foreach ($caCandidates as $caCandidate) {
-        if (is_string($caCandidate) && $caCandidate !== '' && is_file($caCandidate)) {
-            $curlOptions[CURLOPT_CAINFO] = $caCandidate;
-            break;
-        }
-    }
-}
-
-curl_setopt_array($ch, $curlOptions);
-
-$stripeResponse = curl_exec($ch);
-$stripeStatus = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$curlError = curl_error($ch);
-curl_close($ch);
-
-if ($stripeResponse === false || $curlError !== '') {
-    error_log('Erreur cURL Stripe : ' . $curlError);
-    if (stripos($curlError, 'SSL certificate problem') !== false || stripos($curlError, 'unable to get local issuer certificate') !== false) {
-        api_json(['message' => 'Connexion sécurisée à Stripe impossible (certificat SSL/CA manquant sur le serveur PHP). Configurez curl.cainfo dans php.ini (WAMP) ou installez un fichier cacert.pem, puis réessayez.'], 502);
-    }
-    api_json(['message' => 'La redirection vers le paiement a échoué. Réessayez plus tard.'], 502);
-}
-
-$stripePayload = json_decode((string) $stripeResponse, true);
-$paymentUrl = is_array($stripePayload) ? ($stripePayload['url'] ?? null) : null;
-$stripeSessionId = is_array($stripePayload) ? ($stripePayload['id'] ?? null) : null;
-if ($stripeStatus < 200 || $stripeStatus >= 300 || !is_string($paymentUrl) || $paymentUrl === '') {
-    $stripeError = is_array($stripePayload) && isset($stripePayload['error']['message'])
-        ? (string) $stripePayload['error']['message']
-        : 'réponse invalide';
-    error_log('Erreur Stripe Checkout : ' . $stripeError);
-    api_json(['message' => 'Le service de paiement a refusé la demande. Vérifiez la configuration Stripe.'], 502);
-}
-
-if (is_string($stripeSessionId) && $stripeSessionId !== '') {
-    try {
-        $sessionUpdate = $pdo->prepare('UPDATE orders SET stripe_session_id = :stripe_session_id WHERE id = :id');
-        $sessionUpdate->execute([
-            'stripe_session_id' => $stripeSessionId,
-            'id' => $orderId,
-        ]);
-    } catch (Throwable $sessionError) {
-        error_log('Impossible d’enregistrer l’identifiant de session Stripe : ' . $sessionError->getMessage());
-    }
-}
-
 api_json([
     'orderId' => $orderId,
-    'paymentUrl' => $paymentUrl,
-    'paymentConfigured' => true,
-    'sessionId' => is_string($stripeSessionId) ? $stripeSessionId : null,
+    'confirmationUrl' => '/order-confirmation?order=' . $orderId,
+    'emailSent' => true,
 ]);

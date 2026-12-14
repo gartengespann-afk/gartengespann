@@ -18,8 +18,8 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DeliveryRouteImport } from './routes/delivery'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
 import { Route as PaymentRouteImport } from './routes/payment'
-import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -71,14 +71,14 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrderConfirmationRoute = OrderConfirmationRouteImport.update({
+  id: '/order-confirmation',
+  path: '/order-confirmation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaymentRoute = PaymentRouteImport.update({
   id: '/payment',
   path: '/payment',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
-  id: '/payment-success',
-  path: '/payment-success',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -117,8 +117,8 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/delivery': typeof DeliveryRoute
   '/legal': typeof LegalRoute
+  '/order-confirmation': typeof OrderConfirmationRoute
   '/payment': typeof PaymentRoute
-  '/payment-success': typeof PaymentSuccessRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
@@ -135,8 +135,8 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/delivery': typeof DeliveryRoute
   '/legal': typeof LegalRoute
+  '/order-confirmation': typeof OrderConfirmationRoute
   '/payment': typeof PaymentRoute
-  '/payment-success': typeof PaymentSuccessRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
@@ -154,8 +154,8 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/delivery': typeof DeliveryRoute
   '/legal': typeof LegalRoute
+  '/order-confirmation': typeof OrderConfirmationRoute
   '/payment': typeof PaymentRoute
-  '/payment-success': typeof PaymentSuccessRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
@@ -174,8 +174,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery'
     | '/legal'
+    | '/order-confirmation'
     | '/payment'
-    | '/payment-success'
     | '/privacy'
     | '/returns'
     | '/shop'
@@ -192,8 +192,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery'
     | '/legal'
+    | '/order-confirmation'
     | '/payment'
-    | '/payment-success'
     | '/privacy'
     | '/returns'
     | '/shop'
@@ -210,8 +210,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery'
     | '/legal'
+    | '/order-confirmation'
     | '/payment'
-    | '/payment-success'
     | '/privacy'
     | '/returns'
     | '/shop'
@@ -229,8 +229,8 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DeliveryRoute: typeof DeliveryRoute
   LegalRoute: typeof LegalRoute
+  OrderConfirmationRoute: typeof OrderConfirmationRoute
   PaymentRoute: typeof PaymentRoute
-  PaymentSuccessRoute: typeof PaymentSuccessRoute
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
   ShopRoute: typeof ShopRoute
@@ -303,18 +303,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/order-confirmation': {
+      id: '/order-confirmation'
+      path: '/order-confirmation'
+      fullPath: '/order-confirmation'
+      preLoaderRoute: typeof OrderConfirmationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/payment': {
       id: '/payment'
       path: '/payment'
       fullPath: '/payment'
       preLoaderRoute: typeof PaymentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payment-success': {
-      id: '/payment-success'
-      path: '/payment-success'
-      fullPath: '/payment-success'
-      preLoaderRoute: typeof PaymentSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -365,8 +365,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DeliveryRoute: DeliveryRoute,
   LegalRoute: LegalRoute,
+  OrderConfirmationRoute: OrderConfirmationRoute,
   PaymentRoute: PaymentRoute,
-  PaymentSuccessRoute: PaymentSuccessRoute,
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
   ShopRoute: ShopRoute,

@@ -29,15 +29,6 @@ type DashboardData = {
     issued_at: string;
     order_id: number;
   }>;
-  receipts?: Array<{
-    id: number;
-    order_id: number;
-    status: string;
-    total_eur: string;
-    paid_at: string | null;
-    created_at: string;
-    stripe_session_id: string | null;
-  }>;
   cart: Array<{
     product_id: number;
     slug: string;
@@ -81,7 +72,6 @@ function AccountPage() {
   const [dashboardLoading, setDashboardLoading] = useState(true);
   const [activeSection, setActiveSection] = useState<AccountSection>("overview");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [downloadingReceiptId, setDownloadingReceiptId] = useState<number | null>(null);
 
   useEffect(() => {
     if (!loading && !user) void navigate({ to: "/auth" });
@@ -115,35 +105,6 @@ function AccountPage() {
       await navigate({ to: "/" });
     } catch (cause) {
       setDashboardError(cause instanceof Error ? cause.message : "La déconnexion a échoué.");
-    }
-  };
-
-  const downloadReceipt = async (orderId: number) => {
-    setDashboardError(null);
-    setDownloadingReceiptId(orderId);
-    try {
-      const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
-      const response = await fetch(`${baseUrl}/api/payment.php?action=receipt&order_id=${orderId}`, {
-        method: "GET",
-        credentials: "include",
-      });
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || t("errorGeneric"));
-      }
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `quittung-bestellung-${orderId}.html`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(url);
-    } catch (cause) {
-      setDashboardError(cause instanceof Error ? cause.message : t("errorGeneric"));
-    } finally {
-      setDownloadingReceiptId(null);
     }
   };
 
@@ -253,7 +214,7 @@ function AccountPage() {
           },
           {
             label: t("invoices"),
-            count: (dashboard.receipts?.length ?? 0) + dashboard.invoices.length,
+            count: dashboard.invoices.length,
             icon: ReceiptText,
             section: "invoices" as const,
           },
@@ -334,43 +295,10 @@ function AccountPage() {
       )
     ) : null,
     invoices: dashboard ? (
-      (dashboard.receipts?.length ?? 0) === 0 && dashboard.invoices.length === 0 ? (
+      dashboard.invoices.length === 0 ? (
         <p className="rounded-lg border bg-card p-5 text-muted-foreground">{t("noInvoices")}</p>
       ) : (
         <div className="space-y-4">
-          {(dashboard.receipts?.length ?? 0) > 0 && (
-            <ul className="space-y-3">
-              {dashboard.receipts!.map((receipt) => {
-                const dateValue = receipt.paid_at ?? receipt.created_at;
-                return (
-                  <li
-                    key={receipt.id}
-                    className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-sm sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <span className="min-w-0">
-                      <span className="block font-medium">{t("orderNumber")} #{receipt.order_id}</span>
-                      <span className="block text-muted-foreground">
-                        {t("paymentConfirmed")}
-                        {dateValue ? ` · ${new Date(dateValue).toLocaleDateString(lang)}` : ""}
-                      </span>
-                    </span>
-                    <span className="flex flex-wrap items-center gap-3 sm:justify-end">
-                      <span className="font-semibold">{Number(receipt.total_eur).toFixed(2)} €</span>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => void downloadReceipt(receipt.order_id)}
-                        disabled={downloadingReceiptId === receipt.order_id}
-                      >
-                        {downloadingReceiptId === receipt.order_id ? t("loading") : t("paymentReceiptDownload")}
-                      </Button>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
           {dashboard.invoices.length > 0 && (
             <ul className="space-y-3">
               {dashboard.invoices.map((invoice) => (

@@ -28,17 +28,6 @@ $invoices = $pdo->prepare(
 );
 $invoices->execute(['user_id' => $user['id']]);
 
-$receipts = $pdo->prepare(
-    "SELECT id, id AS order_id, status, total_eur, paid_at, created_at, stripe_session_id
-     FROM orders
-     WHERE user_id = :user_id
-       AND status = 'paid'
-       AND stripe_session_id IS NOT NULL
-       AND stripe_session_id <> ''
-     ORDER BY COALESCE(paid_at, created_at) DESC"
-);
-$receipts->execute(['user_id' => $user['id']]);
-
 $cart = $pdo->prepare(
     'SELECT p.id AS product_id, p.slug, p.name, p.price_eur, p.image_url, c.quantity
      FROM cart_items c
@@ -60,7 +49,6 @@ $favorites->execute(['user_id' => $user['id']]);
 api_json([
     'orders' => $orders->fetchAll(),
     'invoices' => $invoices->fetchAll(),
-    'receipts' => $receipts->fetchAll(),
     'cart' => $cart->fetchAll(),
     'favorites' => $favorites->fetchAll(),
 ]);

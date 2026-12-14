@@ -61,7 +61,7 @@ const CONTENT: Record<Lang, Content> = {
           {
             label: "Commande et paiement",
             details:
-              "Données : informations de contact et de livraison/facturation fournies lors de la commande, contenu du panier/articles commandés, montant et informations nécessaires au suivi de la commande et du paiement (y compris les références de transaction/paiement générées lors du paiement en ligne). Finalité : traiter votre commande, gérer le paiement, la livraison, le service après-vente, les factures/reçus et les obligations légales liées à la vente.",
+              "Données : informations de contact et de livraison/facturation fournies lors de la commande, contenu du panier/articles commandés, montant et informations nécessaires au suivi de la commande et du paiement par virement. Finalité : traiter votre commande, gérer le paiement, la livraison, le service après-vente, les factures/reçus et les obligations légales liées à la vente.",
           },
           {
             label: "Espace client (fonctionnalités liées au compte)",
@@ -144,7 +144,7 @@ const CONTENT: Record<Lang, Content> = {
           {
             label: "Bestellung und Zahlung",
             details:
-              "Daten: bei der Bestellung angegebene Kontakt- und Liefer-/Rechnungsdaten, Warenkorbinhalt/bestellte Artikel, Betrag sowie für die Abwicklung und Nachverfolgung von Bestellung und Zahlung erforderliche Informationen (einschließlich der bei der Online-Zahlung erzeugten Transaktions-/Zahlungsreferenzen). Zweck: Abwicklung Ihrer Bestellung, Zahlungsabwicklung, Lieferung, Kundenservice, Rechnungen/Belege und Erfüllung gesetzlicher Pflichten im Zusammenhang mit dem Verkauf.",
+              "Daten: bei der Bestellung angegebene Kontakt- und Liefer-/Rechnungsdaten, Warenkorbinhalt/bestellte Artikel, Betrag sowie für die Abwicklung und Nachverfolgung von Bestellung und Zahlung per Banküberweisung erforderliche Informationen. Zweck: Abwicklung Ihrer Bestellung, Zahlungsabwicklung, Lieferung, Kundenservice, Rechnungen/Belege und Erfüllung gesetzlicher Pflichten im Zusammenhang mit dem Verkauf.",
           },
           {
             label: "Kundenbereich (kontobezogene Funktionen)",
@@ -227,7 +227,7 @@ const CONTENT: Record<Lang, Content> = {
           {
             label: "Orders and payment",
             details:
-              "Data: contact and delivery/billing information provided during checkout, cart contents/ordered items, amount and information needed to process and track the order and payment (including transaction/payment references generated during online payment). Purpose: to process your order, handle payment and delivery, provide customer service, issue invoices/receipts and comply with legal obligations related to sales.",
+              "Data: contact and delivery/billing information provided during checkout, cart contents/ordered items, amount and information needed to process and track the order and bank transfer payment. Purpose: to process your order, handle payment and delivery, provide customer service, issue invoices/receipts and comply with legal obligations related to sales.",
           },
           {
             label: "Customer account (account-related features)",

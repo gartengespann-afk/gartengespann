@@ -62,7 +62,7 @@ function CheckoutPage() {
 
     setLoading(true);
     try {
-      const response = await apiRequest<{ orderId: number; paymentUrl: string }>("/api/checkout.php", {
+      const response = await apiRequest<{ orderId: number; confirmationUrl: string }>("/api/checkout.php", {
         method: "POST",
         headers: { "X-CSRF-Token": csrfToken },
         body: JSON.stringify({
@@ -80,12 +80,12 @@ function CheckoutPage() {
         }),
       });
 
-      if (!response.paymentUrl) {
+      if (!response.confirmationUrl) {
         throw new Error(t("errorGeneric"));
       }
 
       clear();
-      window.location.href = response.paymentUrl;
+      window.location.href = response.confirmationUrl;
     } catch (cause: unknown) {
       setSubmitError(cause instanceof Error ? cause.message : t("errorGeneric"));
       setLoading(false);

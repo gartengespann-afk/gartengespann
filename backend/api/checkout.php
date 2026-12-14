@@ -6,8 +6,7 @@ require_once __DIR__ . '/_smtp.php';
 
 function checkout_env(string $key): string
 {
-    $value = $_ENV[$key] ?? getenv($key);
-    return is_string($value) ? trim($value) : '';
+    return api_env($key);
 }
 
 function checkout_send_order_email(
@@ -71,7 +70,7 @@ $country = trim((string) ($input['country'] ?? ''));
 $phone = trim((string) ($input['phone'] ?? ''));
 $notes = trim((string) ($input['notes'] ?? ''));
 $items = $input['items'] ?? null;
-$orderEmailFrom = checkout_env('ORDER_EMAIL_FROM');
+$orderEmailFrom = checkout_env('ORDER_EMAIL_FROM') ?: checkout_env('MAIL_FROM');
 $orderEmailReplyTo = checkout_env('ORDER_EMAIL_REPLY_TO');
 $bankAccountHolder = checkout_env('BANK_ACCOUNT_HOLDER');
 $bankIban = checkout_env('BANK_IBAN');

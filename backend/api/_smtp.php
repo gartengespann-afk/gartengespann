@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 function smtp_env(string $key): string
 {
-    $value = $_ENV[$key] ?? getenv($key);
-    return is_string($value) ? trim($value) : '';
+    return api_env($key);
 }
 
 function smtp_read_response($stream): string
@@ -61,9 +60,13 @@ function smtp_send_authenticated(
 ): void {
     $host = smtp_env('SMTP_HOST');
     $port = filter_var(smtp_env('SMTP_PORT') ?: '587', FILTER_VALIDATE_INT);
-    $username = smtp_env('SMTP_USERNAME');
+    $username = smtp_env('SMTP_USERNAME') ?: smtp_env('SMTP_USER');
     $password = smtp_env('SMTP_PASSWORD');
-    $encryption = strtolower(smtp_env('SMTP_ENCRYPTION') ?: 'tls');
+    $encryption = strtolower(smtp_env('SMTP_ENCRYPTION'));
+    if ($encryption === '') {
+        $secure = strtolower(smtp_env('SMTP_SECURE'));
+        $encryption = $secure === 'true' || $secure === '1' || $secure === 'ssl' ? 'ssl' : 'tls';
+    }
 
     if (
         $host === '' ||

@@ -253,6 +253,18 @@ try {
     ]);
 
     $orderId = (int) $pdo->lastInsertId();
+    $invoiceNumber = 'FAC-' . date('Y') . '-' . str_pad((string) $orderId, 6, '0', STR_PAD_LEFT);
+    $invoiceInsert = $pdo->prepare(
+        'INSERT INTO invoices (order_id, invoice_number, status, total_eur)
+         VALUES (:order_id, :invoice_number, :status, :total_eur)'
+    );
+    $invoiceInsert->execute([
+        'order_id' => $orderId,
+        'invoice_number' => $invoiceNumber,
+        'status' => 'issued',
+        'total_eur' => $totalEur,
+    ]);
+
     $itemInsert = $pdo->prepare(
         'INSERT INTO order_items (order_id, product_id, product_name, unit_price_eur, quantity)
          VALUES (:order_id, :product_id, :product_name, :unit_price_eur, :quantity)'

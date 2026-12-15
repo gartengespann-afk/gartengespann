@@ -20,7 +20,7 @@ $orders = $pdo->prepare(
 $orders->execute(['user_id' => $user['id']]);
 
 $invoices = $pdo->prepare(
-    'SELECT i.id, i.invoice_number, i.status, i.total_eur, i.issued_at, o.id AS order_id
+    'SELECT i.id, i.invoice_number, i.status, i.total_eur, i.issued_at, i.due_date, o.id AS order_id
      FROM invoices i
      INNER JOIN orders o ON o.id = i.order_id
      WHERE o.user_id = :user_id

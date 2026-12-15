@@ -27,6 +27,7 @@ type DashboardData = {
     status: string;
     total_eur: string;
     issued_at: string;
+    due_date: string | null;
     order_id: number;
   }>;
   cart: Array<{
@@ -310,6 +311,9 @@ function AccountPage() {
                     <span className="block font-medium">{invoice.invoice_number}</span>
                     <span className="text-muted-foreground">
                       {t("orderNumber")} #{invoice.order_id}
+                    </span>
+                    <span className="block text-muted-foreground">
+                      {new Date(invoice.issued_at).toLocaleDateString(lang)}
                     </span>
                   </span>
                   <span className="text-right">

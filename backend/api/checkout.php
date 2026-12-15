@@ -56,7 +56,7 @@ function checkout_send_order_email(
         . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f7f5"><tr><td align="center" style="padding:24px 12px">'
         . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #dce7df">'
         . '<tr><td style="background:#2d4b73;padding:26px 32px;color:#ffffff">'
-        . '<img src="' . $esc($logoUrl) . '" alt="GARTEN-GESPANN" width="52" height="52" style="display:block;width:52px;height:52px;object-fit:contain;margin-bottom:12px">'
+        . '<img src="' . $esc($logoUrl) . '" alt="GARTEN-GESPANN" width="52" height="52" style="display:block;width:52px;height:52px;object-fit:contain;background:transparent;margin-bottom:12px">'
         . '<div style="font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase">GARTEN-GESPANN</div>'
         . '<div style="margin-top:8px;font-size:26px;font-weight:700">Vielen Dank für Ihre Bestellung!</div></td></tr>'
         . '<tr><td style="padding:32px">'
@@ -274,7 +274,7 @@ try {
     }
     $receiptUrl = $frontendOrigin . '/api/receipt.php?order=' . $orderId
         . '&token=' . rawurlencode($receiptToken);
-    $logoUrl = $frontendOrigin . '/Ic%C3%B4ne_Bout.webp';
+    $logoUrl = $frontendOrigin . '/Ic%C3%B4ne_Bout.png';
 
     if (!checkout_send_order_email(
         $email,

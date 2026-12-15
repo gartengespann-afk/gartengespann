@@ -41,7 +41,7 @@ $items = $itemsStatement->fetchAll();
 
 $esc = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $frontendOrigin = rtrim(api_env('FRONTEND_ORIGIN'), '/');
-$logoUrl = $frontendOrigin !== '' ? $frontendOrigin . '/Ic%C3%B4ne_Bout.webp' : '';
+$logoUrl = $frontendOrigin !== '' ? $frontendOrigin . '/Ic%C3%B4ne_Bout.png' : '';
 $deliveryAddress = trim(
     (string) $order['address'] . ', ' . (string) $order['postal_code'] . ' ' . (string) $order['city']
         . ', ' . (string) $order['country'],

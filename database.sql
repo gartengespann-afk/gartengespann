@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS orders (
   phone VARCHAR(40) NULL,
   notes TEXT NULL,
   status VARCHAR(32) NOT NULL DEFAULT 'pending',
+  receipt_token VARCHAR(64) NULL,
   total_eur DECIMAL(10,2) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -55,6 +56,7 @@ CREATE TABLE IF NOT EXISTS orders (
   KEY idx_orders_user_created (user_id, created_at),
   KEY idx_orders_status_created (status, created_at),
   KEY idx_orders_email (email),
+  UNIQUE KEY uq_orders_receipt_token (receipt_token),
   CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL,
   CONSTRAINT chk_orders_total CHECK (total_eur >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -74,6 +76,17 @@ CREATE TABLE IF NOT EXISTS order_items (
   CONSTRAINT fk_order_items_product FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE SET NULL,
   CONSTRAINT chk_order_items_price CHECK (unit_price_eur >= 0),
   CONSTRAINT chk_order_items_quantity CHECK (quantity > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS bank_settings (
+  id TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  account_holder VARCHAR(255) NOT NULL,
+  iban VARCHAR(34) NOT NULL,
+  bic VARCHAR(11) NOT NULL,
+  bank_name VARCHAR(255) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT chk_bank_settings_id CHECK (id = 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS invoices (
@@ -145,6 +158,9 @@ VALUES (1, 1, 'Remorque de jardin', 749.90, 1);
 
 INSERT IGNORE INTO invoices (order_id, invoice_number, status, total_eur, issued_at)
 VALUES (1, 'FAC-2026-0001', 'paid', 749.90, CURRENT_TIMESTAMP);
+
+INSERT IGNORE INTO bank_settings (id, account_holder, iban, bic, bank_name)
+VALUES (1, 'Jean Exemple', 'DE00000000000000000000', 'EXAMPLEDE', 'Banque Exemple');
 
 INSERT IGNORE INTO cart_items (user_id, product_id, quantity)
 VALUES (1, 2, 1);

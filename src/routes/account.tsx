@@ -11,6 +11,7 @@ import { apiRequest } from "@/lib/api";
 import { useCart } from "@/lib/cart";
 import {
   Heart,
+  Download,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -73,6 +74,7 @@ function AccountPage() {
   const [dashboardLoading, setDashboardLoading] = useState(true);
   const [activeSection, setActiveSection] = useState<AccountSection>("overview");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [downloadingInvoiceId, setDownloadingInvoiceId] = useState<number | null>(null);
 
   useEffect(() => {
     if (!loading && !user) void navigate({ to: "/auth" });
@@ -106,6 +108,35 @@ function AccountPage() {
       await navigate({ to: "/" });
     } catch (cause) {
       setDashboardError(cause instanceof Error ? cause.message : "La déconnexion a échoué.");
+    }
+  };
+
+  const downloadInvoice = async (invoiceId: number) => {
+    setDashboardError(null);
+    setDownloadingInvoiceId(invoiceId);
+    try {
+      const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+      const response = await fetch(
+        `${baseUrl}/api/invoice.php?invoice_id=${encodeURIComponent(String(invoiceId))}`,
+        { method: "GET", credentials: "include" },
+      );
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null) as { message?: string } | null;
+        throw new Error(payload?.message || t("errorGeneric"));
+      }
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `rechnung-${invoiceId}.html`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (cause) {
+      setDashboardError(cause instanceof Error ? cause.message : t("errorGeneric"));
+    } finally {
+      setDownloadingInvoiceId(null);
     }
   };
 
@@ -316,11 +347,22 @@ function AccountPage() {
                       {new Date(invoice.issued_at).toLocaleDateString(lang)}
                     </span>
                   </span>
-                  <span className="text-right">
+                  <span className="flex items-center gap-3 text-right">
                     <span className="block font-semibold">
                       {Number(invoice.total_eur).toFixed(2)} €
                     </span>
                     <span className="text-muted-foreground">{invoice.status}</span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label={t("downloadInvoice")}
+                      title={t("downloadInvoice")}
+                      disabled={downloadingInvoiceId === invoice.id}
+                      onClick={() => void downloadInvoice(invoice.id)}
+                    >
+                      <Download className="h-4 w-4" />
+                    </Button>
                   </span>
                 </li>
               ))}

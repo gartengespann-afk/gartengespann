@@ -66,8 +66,8 @@ const CONTENT: Record<Lang, Content> = {
         intro: "Le processus de commande sur notre site comprend notamment :",
         bullets: [
           "La sélection des produits et leur ajout au panier, puis la saisie des informations nécessaires au traitement de la commande (coordonnées et adresse de livraison).",
-          "La validation de la commande et la redirection vers une page de paiement sécurisée afin de finaliser le règlement.",
-          "Le paiement est traité lors de la finalisation de la commande. La commande est enregistrée dans le cadre du processus d’achat et de paiement mis en place sur le site.",
+          "La validation de la commande, puis la réception d’un e-mail contenant les coordonnées bancaires et la référence à utiliser pour le virement.",
+          "Le règlement s’effectue par virement bancaire. La commande est enregistrée comme en attente de paiement jusqu’à réception du règlement.",
         ],
       },
       {
@@ -138,8 +138,8 @@ const CONTENT: Record<Lang, Content> = {
         intro: "Der Bestellvorgang auf unserer Website umfasst insbesondere:",
         bullets: [
           "Die Auswahl der Produkte und das Hinzufügen zum Warenkorb sowie die Eingabe der für die Bearbeitung der Bestellung erforderlichen Angaben (Kontaktdaten und Lieferadresse).",
-          "Die Bestätigung der Bestellung und die Weiterleitung zu einer sicheren Zahlungsseite, um die Zahlung abzuschließen.",
-          "Die Zahlung erfolgt im Rahmen des Bestellabschlusses. Die Bestellung wird im Rahmen des auf der Website eingerichteten Bestell- und Zahlungsprozesses erfasst.",
+          "Die Bestätigung der Bestellung und anschließend der Empfang einer E-Mail mit den Bankdaten sowie der für die Überweisung zu verwendenden Referenz.",
+          "Die Zahlung erfolgt per Banküberweisung. Die Bestellung wird bis zum Eingang der Zahlung als ausstehende Zahlung registriert.",
         ],
       },
       {
@@ -210,8 +210,8 @@ const CONTENT: Record<Lang, Content> = {
         intro: "The ordering process on our website includes in particular:",
         bullets: [
           "Selecting products and adding them to the cart, then entering the information required to process the order (contact details and delivery address).",
-          "Confirming the order and being redirected to a secure payment page to complete payment.",
-          "Payment is completed as part of the checkout process. The order is recorded within the purchasing and payment process provided on the website.",
+          "Confirming the order, then receiving an email containing the bank details and the reference to use for the transfer.",
+          "Payment is made by bank transfer. The order is recorded as awaiting payment until the payment is received.",
         ],
       },
       {

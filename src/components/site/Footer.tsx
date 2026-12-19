@@ -49,7 +49,7 @@ export function Footer() {
         <div>
           <div className="mb-3 text-sm font-semibold md:text-base">{t("contact")}</div>
           <ul className="space-y-2 break-words text-sm opacity-80">
-            <li>📞 +491784228814</li>
+            <li>📞 +491635036400</li>
             <li>✉ Kontakt@gartengespann.de</li>
             <li>📍 Goethestraße 51, 56743 Mendig-Niedermendig</li>
           </ul>

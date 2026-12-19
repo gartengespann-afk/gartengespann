@@ -148,7 +148,7 @@ function ContactPage() {
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                  <span>+49 178 4228814</span>
+                  <span>+49 163 5036400</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" />

@@ -47,7 +47,7 @@ const CONTENT: Record<Lang, Content> = {
         title: "1. Vendeur et champ d’application",
         bullets: [
           "Vendeur : GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne.",
-          "Contact : Kontakt@gartengespann.de — +49 178 4228814.",
+          "Contact : Kontakt@gartengespann.de — +49 163 5036400.",
           "Les présentes conditions s’appliquent aux commandes effectuées via notre site pour les produits proposés à la vente (outils et équipements pour le jardin, les travaux extérieurs et les usages concernés par notre catalogue).",
         ],
       },
@@ -96,7 +96,7 @@ const CONTENT: Record<Lang, Content> = {
           "Pour toute question concernant un produit, une commande, un paiement, une livraison ou un retour, vous pouvez nous contacter :",
         bullets: [
           "Par e-mail : Kontakt@gartengespann.de",
-          "Par téléphone : +49 178 4228814",
+          "Par téléphone : +49 163 5036400",
           "Par courrier : GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne",
           "Via le formulaire de contact disponible sur notre site.",
         ],
@@ -119,7 +119,7 @@ const CONTENT: Record<Lang, Content> = {
         title: "1. Verkäufer und Geltungsbereich",
         bullets: [
           "Verkäufer: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland.",
-          "Kontakt: Kontakt@gartengespann.de — +49 178 4228814.",
+          "Kontakt: Kontakt@gartengespann.de — +49 163 5036400.",
           "Diese Bedingungen gelten für Bestellungen, die über unsere Website für die zum Verkauf angebotenen Produkte (Werkzeuge und Ausrüstung für Garten, Außenarbeiten und die in unserem Katalog abgedeckten Einsatzbereiche) getätigt werden.",
         ],
       },
@@ -168,7 +168,7 @@ const CONTENT: Record<Lang, Content> = {
           "Bei Fragen zu einem Produkt, einer Bestellung, einer Zahlung, der Lieferung oder einer Rückgabe können Sie uns kontaktieren:",
         bullets: [
           "Per E-Mail: Kontakt@gartengespann.de",
-          "Telefonisch: +49 178 4228814",
+          "Telefonisch: +49 163 5036400",
           "Per Post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland",
           "Über das auf unserer Website verfügbare Kontaktformular.",
         ],
@@ -191,7 +191,7 @@ const CONTENT: Record<Lang, Content> = {
         title: "1. Seller and scope",
         bullets: [
           "Seller: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Germany.",
-          "Contact: Kontakt@gartengespann.de — +49 178 4228814.",
+          "Contact: Kontakt@gartengespann.de — +49 163 5036400.",
           "These terms apply to orders placed through our website for the products offered for sale (tools and equipment for the garden, outdoor work and the uses covered by our catalogue).",
         ],
       },
@@ -240,7 +240,7 @@ const CONTENT: Record<Lang, Content> = {
           "If you have any questions about a product, an order, payment, delivery or a return, you can contact us:",
         bullets: [
           "By email: Kontakt@gartengespann.de",
-          "By phone: +49 178 4228814",
+          "By phone: +49 163 5036400",
           "By post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Germany",
           "Via the contact form available on our website.",
         ],

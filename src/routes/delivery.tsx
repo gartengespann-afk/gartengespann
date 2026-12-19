@@ -83,7 +83,7 @@ const CONTENT: Record<Lang, Content> = {
           "Pour toute question sur la livraison, un délai, l’état d’une commande ou une demande liée à la réception, vous pouvez nous contacter :",
         bullets: [
           "Par e-mail : Kontakt@gartengespann.de (indiquez si possible votre nom, votre adresse e-mail et la référence/les détails de la commande).",
-          "Par téléphone : +49 178 4228814.",
+          "Par téléphone : +49 163 5036400.",
           "Par courrier : GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne.",
           "Via le formulaire de contact du site.",
         ],
@@ -139,7 +139,7 @@ const CONTENT: Record<Lang, Content> = {
           "Bei Fragen zur Lieferung, zu Lieferzeiten, zum Status einer Bestellung oder zur Zustellung können Sie uns kontaktieren:",
         bullets: [
           "Per E-Mail: Kontakt@gartengespann.de (bitte nach Möglichkeit Name, betroffene E-Mail-Adresse und Bestellangaben angeben).",
-          "Telefonisch: +49 178 4228814.",
+          "Telefonisch: +49 163 5036400.",
           "Per Post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland.",
           "Über das Kontaktformular der Website.",
         ],
@@ -195,7 +195,7 @@ const CONTENT: Record<Lang, Content> = {
           "For questions about delivery, timeframes, order status or receipt, you can contact us:",
         bullets: [
           "By email: Kontakt@gartengespann.de (please include your name, the relevant email address and, if possible, your order details).",
-          "By phone: +49 178 4228814.",
+          "By phone: +49 163 5036400.",
           "By post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Germany.",
           "Via the website contact form.",
         ],

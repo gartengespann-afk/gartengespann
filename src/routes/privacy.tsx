@@ -110,7 +110,7 @@ const CONTENT: Record<Lang, Content> = {
           "Vous pouvez demander l’accès, la rectification ou la suppression de vos données personnelles, dans les limites prévues par la réglementation applicable.",
         bullets: [
           "Par e-mail : Kontakt@gartengespann.de (indiquez votre nom, l’adresse e-mail concernée et la nature de votre demande : suppression de compte, suppression d’un message de contact, etc.).",
-          "Par téléphone : +49 178 4228814.",
+          "Par téléphone : +49 163 5036400.",
           "Par courrier : GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne.",
           "Vous pouvez également nous écrire via la page de contact du site.",
         ],
@@ -193,7 +193,7 @@ const CONTENT: Record<Lang, Content> = {
           "Sie können Auskunft, Berichtigung oder Löschung Ihrer personenbezogenen Daten im Rahmen der geltenden gesetzlichen Vorgaben verlangen.",
         bullets: [
           "Per E-Mail: Kontakt@gartengespann.de (bitte nennen Sie Ihren Namen, die betroffene E-Mail-Adresse und Ihr Anliegen, z. B. Kontolöschung oder Löschung einer Kontaktanfrage).",
-          "Telefonisch: +49 178 4228814.",
+          "Telefonisch: +49 163 5036400.",
           "Per Post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland.",
           "Sie können uns auch über die Kontaktseite der Website erreichen.",
         ],
@@ -276,7 +276,7 @@ const CONTENT: Record<Lang, Content> = {
           "You can request access to, correction or deletion of your personal data, subject to applicable legal requirements.",
         bullets: [
           "By email: Kontakt@gartengespann.de (please include your name, the relevant email address and what you are requesting, e.g. account deletion or deletion of a contact message).",
-          "By phone: +49 178 4228814.",
+          "By phone: +49 163 5036400.",
           "By post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Germany.",
           "You can also reach us via the website contact page.",
         ],

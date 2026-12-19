@@ -50,7 +50,7 @@ const CONTENT: Record<Lang, Content> = {
         bullets: [
           "Nom / enseigne : GARTEN-GESPANN",
           "Adresse : Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne",
-          "Téléphone : +49 178 4228814",
+          "Téléphone : +49 163 5036400",
           "E-mail : Kontakt@gartengespann.de",
         ],
       },
@@ -76,7 +76,7 @@ const CONTENT: Record<Lang, Content> = {
         intro: "Pour toute question concernant le site ou ces mentions légales, vous pouvez nous contacter :",
         bullets: [
           "E-mail : Kontakt@gartengespann.de",
-          "Téléphone : +49 178 4228814",
+          "Téléphone : +49 163 5036400",
           "Adresse postale : GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne",
           "Formulaire de contact : disponible sur la page Contact du site.",
         ],
@@ -99,7 +99,7 @@ const CONTENT: Record<Lang, Content> = {
         bullets: [
           "Name / Bezeichnung: GARTEN-GESPANN",
           "Anschrift: Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland",
-          "Telefon: +49 178 4228814",
+          "Telefon: +49 163 5036400",
           "E-Mail: Kontakt@gartengespann.de",
         ],
       },
@@ -125,7 +125,7 @@ const CONTENT: Record<Lang, Content> = {
         intro: "Bei Fragen zur Website oder zu diesem Impressum können Sie uns kontaktieren:",
         bullets: [
           "E-Mail: Kontakt@gartengespann.de",
-          "Telefon: +49 178 4228814",
+          "Telefon: +49 163 5036400",
           "Postanschrift: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland",
           "Kontaktformular: über die Kontaktseite der Website verfügbar.",
         ],
@@ -148,7 +148,7 @@ const CONTENT: Record<Lang, Content> = {
         bullets: [
           "Name / business name: GARTEN-GESPANN",
           "Address: Goethestraße 51, 56743 Mendig-Niedermendig, Germany",
-          "Phone: +49 178 4228814",
+          "Phone: +49 163 5036400",
           "Email: Kontakt@gartengespann.de",
         ],
       },
@@ -174,7 +174,7 @@ const CONTENT: Record<Lang, Content> = {
         intro: "If you have questions about this website or this legal notice, you can contact us:",
         bullets: [
           "Email: Kontakt@gartengespann.de",
-          "Phone: +49 178 4228814",
+          "Phone: +49 163 5036400",
           "Postal address: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Germany",
           "Contact form: available on the website’s Contact page.",
         ],

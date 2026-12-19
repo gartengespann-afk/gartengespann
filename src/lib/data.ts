@@ -33,7 +33,6 @@ export const categories: Category[] = [
   { id: "cat-2", slug: "lawn-mowers", name_de: "Rasenmäher", name_fr: "Tondeuses", name_en: "Lawn mowers", sort_order: 2 },
   { id: "cat-3", slug: "chainsaws", name_de: "Kettensägen", name_fr: "Tronçonneuses", name_en: "Chainsaws", sort_order: 3 },
   { id: "cat-4", slug: "firewood", name_de: "Brennholz", name_fr: "Bois de chauffage", name_en: "Firewood", sort_order: 4 },
-  { id: "cat-5", slug: "accessories", name_de: "Zubehör", name_fr: "Accessoires", name_en: "Accessories", sort_order: 5 },
   { id: "cat-6", slug: "wood-pellets", name_de: "Holzpellets", name_fr: "Granulés de bois", name_en: "Wood pellets", sort_order: 6 },
   { id: "cat-7", slug: "wood-briquettes", name_de: "Holzbriketts", name_fr: "Briquettes de bois", name_en: "Wood briquettes", sort_order: 7 },
   { id: "cat-8", slug: "firelighters-kindling", name_de: "Anzündhilfen und Kleinholz", name_fr: "Allume-feu et petit bois", name_en: "Firelighters and kindling", sort_order: 8 },

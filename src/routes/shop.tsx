@@ -37,9 +37,9 @@ function ShopPage() {
   const categories = allCategories;
 
   const products = allProducts.filter((p) => {
-    if (category && p.category_id) {
+    if (category) {
       const cat = allCategories.find((c) => c.slug === category);
-      if (cat && p.category_id !== cat.id) return false;
+      if (!cat || p.category_id !== cat.id) return false;
     }
     if (q) {
       const name = pickName(p, lang).toLowerCase();

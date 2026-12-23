@@ -156,6 +156,15 @@ CREATE TABLE IF NOT EXISTS withdrawal_requests (
     FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS email_send_limits (
+  email VARCHAR(254) NOT NULL,
+  window_started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  sent_count TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (email),
+  CONSTRAINT chk_email_send_limits_count CHECK (sent_count <= 3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Données de démonstration ; mot de passe du compte : password
 INSERT IGNORE INTO users (id, first_name, last_name, email, password_hash)
 VALUES (1, 'Camille', 'Martin', 'test@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.');

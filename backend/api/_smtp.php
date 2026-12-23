@@ -51,7 +51,90 @@ function smtp_command($stream, string $command, array $codes): string
     return smtp_expect($stream, $codes);
 }
 
+function smtp_reserve_daily_send(string $to): void
+{
+    $email = strtolower(trim($to));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new RuntimeException('Adresse e-mail destinataire invalide.');
+    }
+
+    $pdo = api_db();
+    $statement = $pdo->prepare(
+        'INSERT INTO email_send_limits (email, window_started_at, sent_count)
+         VALUES (:email, NOW(), 0)
+         ON DUPLICATE KEY UPDATE email = VALUES(email)'
+    );
+    $statement->execute(['email' => $email]);
+
+    $statement = $pdo->prepare(
+        'SELECT sent_count,
+                TIMESTAMPDIFF(SECOND, window_started_at, NOW()) AS elapsed_seconds
+         FROM email_send_limits
+         WHERE email = :email
+         FOR UPDATE'
+    );
+    $statement->execute(['email' => $email]);
+    $limit = $statement->fetch();
+
+    if (!$limit) {
+        throw new RuntimeException('Impossible de vérifier la limite d’envoi e-mail.');
+    }
+
+    $sentCount = (int) $limit['sent_count'];
+    $elapsedSeconds = (int) $limit['elapsed_seconds'];
+    if ($elapsedSeconds >= 86400) {
+        $sentCount = 0;
+        $statement = $pdo->prepare(
+            'UPDATE email_send_limits
+             SET window_started_at = NOW(), sent_count = 0
+             WHERE email = :email'
+        );
+        $statement->execute(['email' => $email]);
+    }
+
+    if ($sentCount >= 3) {
+        throw new RuntimeException(
+            'Cette adresse a déjà reçu 3 e-mails du site au cours des dernières 24 heures.'
+        );
+    }
+
+    $statement = $pdo->prepare(
+        'UPDATE email_send_limits
+         SET sent_count = sent_count + 1
+         WHERE email = :email'
+    );
+    $statement->execute(['email' => $email]);
+}
+
 function smtp_send_authenticated(
+    string $to,
+    string $from,
+    string $replyTo,
+    string $subject,
+    string $htmlBody,
+    string $textBody
+): void {
+    $pdo = api_db();
+    $ownsTransaction = !$pdo->inTransaction();
+    if ($ownsTransaction) {
+        $pdo->beginTransaction();
+    }
+
+    try {
+        smtp_reserve_daily_send($to);
+        smtp_send_authenticated_transport($to, $from, $replyTo, $subject, $htmlBody, $textBody);
+        if ($ownsTransaction) {
+            $pdo->commit();
+        }
+    } catch (Throwable $error) {
+        if ($ownsTransaction && $pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $error;
+    }
+}
+
+function smtp_send_authenticated_transport(
     string $to,
     string $from,
     string $replyTo,

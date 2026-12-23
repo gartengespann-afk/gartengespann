@@ -67,6 +67,7 @@ const CONTENT: Record<Lang, Content> = {
         bullets: [
           "La sélection des produits et leur ajout au panier, puis la saisie des informations nécessaires au traitement de la commande (coordonnées et adresse de livraison).",
           "La validation de la commande, puis la réception d’un e-mail contenant les coordonnées bancaires et la référence à utiliser pour le virement.",
+          "Pour protéger les adresses contre les abus, le site peut envoyer au maximum 3 e-mails à la même adresse sur 24 heures. Si cette limite est atteinte, contactez-nous pour recevoir une assistance.",
           "Le règlement s’effectue par virement bancaire. La commande est enregistrée comme en attente de paiement jusqu’à réception du règlement.",
         ],
       },
@@ -139,6 +140,7 @@ const CONTENT: Record<Lang, Content> = {
         bullets: [
           "Die Auswahl der Produkte und das Hinzufügen zum Warenkorb sowie die Eingabe der für die Bearbeitung der Bestellung erforderlichen Angaben (Kontaktdaten und Lieferadresse).",
           "Die Bestätigung der Bestellung und anschließend der Empfang einer E-Mail mit den Bankdaten sowie der für die Überweisung zu verwendenden Referenz.",
+          "Zum Schutz vor Missbrauch kann die Website höchstens 3 E-Mails an dieselbe Adresse innerhalb von 24 Stunden senden. Wenn diese Grenze erreicht ist, kontaktieren Sie uns für Unterstützung.",
           "Die Zahlung erfolgt per Banküberweisung. Die Bestellung wird bis zum Eingang der Zahlung als ausstehende Zahlung registriert.",
         ],
       },
@@ -211,6 +213,7 @@ const CONTENT: Record<Lang, Content> = {
         bullets: [
           "Selecting products and adding them to the cart, then entering the information required to process the order (contact details and delivery address).",
           "Confirming the order, then receiving an email containing the bank details and the reference to use for the transfer.",
+          "To protect addresses from abuse, the website may send no more than 3 emails to the same address within 24 hours. If this limit is reached, contact us for assistance.",
           "Payment is made by bank transfer. The order is recorded as awaiting payment until the payment is received.",
         ],
       },

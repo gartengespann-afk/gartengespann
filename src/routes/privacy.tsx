@@ -68,6 +68,11 @@ const CONTENT: Record<Lang, Content> = {
             details:
               "Données : historique de commandes/factures/reçus associé à votre compte et, si vous êtes connecté, vos favoris enregistrés. Finalité : vous permettre de consulter vos informations et d’utiliser les fonctionnalités de votre compte.",
           },
+          {
+            label: "Protection contre les abus liés aux e-mails",
+            details:
+              "Données : adresse e-mail destinataire, heure de début de la période de comptage et nombre d’e-mails envoyés. Finalité : limiter le site à 3 e-mails au maximum pour la même adresse sur une période de 24 heures et prévenir les envois abusifs.",
+          },
         ],
       },
       {
@@ -99,6 +104,7 @@ const CONTENT: Record<Lang, Content> = {
           "Messages du formulaire de contact : conservés le temps nécessaire au traitement de votre demande et à son suivi, puis supprimés ou archivés de manière limitée lorsque la demande est close, sauf obligation légale ou nécessité de protection en cas de litige.",
           "Compte client : conservé tant que votre compte est actif ; vous pouvez demander sa suppression (voir section 4).",
           "Données de commande, facturation/paiement et reçus : conservées le temps d’exécuter la commande et, lorsque les obligations légales s’appliquent, pendant les délais de conservation prévus par le droit commercial et fiscal (en général 6 à 10 ans conformément aux §§ 257 HGB et 147 AO), puis supprimées ou limitées.",
+          "Compteur de limitation des e-mails : l’adresse, l’heure de début de la période et le nombre d’envois servent à appliquer la fenêtre de 24 heures ; après expiration, ils sont remis à zéro ou supprimés lors du prochain envoi.",
           "Cookie de session : en principe pour la durée de la session de navigation (supprimé à la fermeture du navigateur).",
           "Données stockées localement (panier, langue, choix cookies) : conservées dans votre navigateur jusqu’à leur suppression par vous-même ou par les paramètres/nettoyage de votre navigateur.",
         ],
@@ -151,6 +157,11 @@ const CONTENT: Record<Lang, Content> = {
             details:
               "Daten: Ihrem Konto zugeordnete Bestellungen/Rechnungen/Belege sowie – wenn Sie angemeldet sind – Ihre gespeicherten Favoriten. Zweck: Bereitstellung und Nutzung der Kontofunktionen.",
           },
+          {
+            label: "Schutz vor Missbrauch von E-Mail-Versand",
+            details:
+              "Daten: Empfänger-E-Mail-Adresse, Beginn des Zählzeitraums und Anzahl der versendeten E-Mails. Zweck: Die Website auf höchstens 3 E-Mails pro Adresse innerhalb von 24 Stunden zu begrenzen und missbräuchliche Versandvorgänge zu verhindern.",
+          },
         ],
       },
       {
@@ -182,6 +193,7 @@ const CONTENT: Record<Lang, Content> = {
           "Nachrichten über das Kontaktformular: Speicherung für die Dauer der Bearbeitung Ihrer Anfrage und der anschließenden Kommunikation, danach Löschung oder eingeschränkte Aufbewahrung, sofern keine gesetzlichen Pflichten oder berechtigten Interessen (z. B. Rechtsverteidigung) entgegenstehen.",
           "Kundenkonto: Speicherung, solange Ihr Konto aktiv ist; eine Löschung können Sie beantragen (siehe Abschnitt 4).",
           "Bestell-, Rechnungs-/Zahlungs- und Belegdaten: Speicherung zur Vertragsabwicklung und – soweit einschlägig – zur Erfüllung gesetzlicher Aufbewahrungspflichten des Handels- und Steuerrechts (in der Regel 6 bis 10 Jahre gemäß §§ 257 HGB und 147 AO), anschließend Löschung oder Einschränkung der Verarbeitung.",
+          "Zähler zur Begrenzung des E-Mail-Versands: E-Mail-Adresse, Beginn des Zeitraums und Anzahl der Versendungen dienen der Durchsetzung des 24-Stunden-Fensters; nach Ablauf werden sie beim nächsten Versand zurückgesetzt oder gelöscht.",
           "Sitzungs-Cookie: grundsätzlich für die Dauer der Browsersitzung (Löschung beim Schließen des Browsers).",
           "Lokal gespeicherte Daten (Warenkorb, Sprache, Cookie-Auswahl): verbleiben in Ihrem Browser, bis Sie diese selbst oder über Browser-Einstellungen/-Bereinigung löschen.",
         ],
@@ -234,6 +246,11 @@ const CONTENT: Record<Lang, Content> = {
             details:
               "Data: orders/invoices/receipts linked to your account and, when signed in, your saved favourites. Purpose: to let you view your information and use account features.",
           },
+          {
+            label: "Protection against email abuse",
+            details:
+              "Data: recipient email address, start of the counting period and number of emails sent. Purpose: to limit the website to no more than 3 emails for the same address within 24 hours and prevent abusive sending.",
+          },
         ],
       },
       {
@@ -265,6 +282,7 @@ const CONTENT: Record<Lang, Content> = {
           "Contact form messages: kept for as long as needed to handle your request and follow-up communication, then deleted or kept in a limited way unless legal obligations or legitimate interests (e.g. legal defence) require otherwise.",
           "Customer account: kept while your account is active; you can request deletion (see section 4).",
           "Order, billing/payment and receipt data: kept to perform the contract and, where applicable, to comply with statutory commercial and tax retention obligations (generally 6 to 10 years under §§ 257 HGB and 147 AO), then deleted or restricted.",
+          "Email send-limit counter: the address, period start time and send count are used to enforce the 24-hour window; after it expires, they are reset or deleted on the next send.",
           "Session cookie: generally for the duration of the browser session (deleted when the browser is closed).",
           "Locally stored data (cart, language, cookie choice): kept in your browser until you delete it yourself or clear your browser data.",
         ],

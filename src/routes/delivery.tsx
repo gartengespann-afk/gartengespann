@@ -83,6 +83,7 @@ const CONTENT: Record<Lang, Content> = {
           "Pour toute question sur la livraison, un délai, l’état d’une commande ou une demande liée à la réception, vous pouvez nous contacter :",
         bullets: [
           "Par e-mail : Kontakt@gartengespann.de (indiquez si possible votre nom, votre adresse e-mail et la référence/les détails de la commande).",
+          "Pour protéger les adresses contre les abus, le site peut envoyer au maximum 3 e-mails à la même adresse sur 24 heures. Si cette limite est atteinte, utilisez les autres moyens de contact indiqués ci-dessous.",
           "Par téléphone : +49 163 5036400.",
           "Par courrier : GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne.",
           "Via le formulaire de contact du site.",
@@ -139,6 +140,7 @@ const CONTENT: Record<Lang, Content> = {
           "Bei Fragen zur Lieferung, zu Lieferzeiten, zum Status einer Bestellung oder zur Zustellung können Sie uns kontaktieren:",
         bullets: [
           "Per E-Mail: Kontakt@gartengespann.de (bitte nach Möglichkeit Name, betroffene E-Mail-Adresse und Bestellangaben angeben).",
+          "Zum Schutz vor Missbrauch kann die Website höchstens 3 E-Mails an dieselbe Adresse innerhalb von 24 Stunden senden. Wenn diese Grenze erreicht ist, nutzen Sie bitte die unten aufgeführten anderen Kontaktmöglichkeiten.",
           "Telefonisch: +49 163 5036400.",
           "Per Post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland.",
           "Über das Kontaktformular der Website.",
@@ -195,6 +197,7 @@ const CONTENT: Record<Lang, Content> = {
           "For questions about delivery, timeframes, order status or receipt, you can contact us:",
         bullets: [
           "By email: Kontakt@gartengespann.de (please include your name, the relevant email address and, if possible, your order details).",
+          "To protect addresses from abuse, the website may send no more than 3 emails to the same address within 24 hours. If this limit is reached, use the other contact options below.",
           "By phone: +49 163 5036400.",
           "By post: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Germany.",
           "Via the website contact form.",

@@ -76,6 +76,7 @@ const CONTENT: Record<Lang, Content> = {
         intro: "Pour toute question concernant le site ou ces mentions légales, vous pouvez nous contacter :",
         bullets: [
           "E-mail : Kontakt@gartengespann.de",
+          "Pour protéger les adresses contre les abus, le site peut envoyer au maximum 3 e-mails à la même adresse sur 24 heures.",
           "Téléphone : +49 163 5036400",
           "Adresse postale : GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Allemagne",
           "Formulaire de contact : disponible sur la page Contact du site.",
@@ -125,6 +126,7 @@ const CONTENT: Record<Lang, Content> = {
         intro: "Bei Fragen zur Website oder zu diesem Impressum können Sie uns kontaktieren:",
         bullets: [
           "E-Mail: Kontakt@gartengespann.de",
+          "Zum Schutz vor Missbrauch kann die Website höchstens 3 E-Mails an dieselbe Adresse innerhalb von 24 Stunden senden.",
           "Telefon: +49 163 5036400",
           "Postanschrift: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Deutschland",
           "Kontaktformular: über die Kontaktseite der Website verfügbar.",
@@ -174,6 +176,7 @@ const CONTENT: Record<Lang, Content> = {
         intro: "If you have questions about this website or this legal notice, you can contact us:",
         bullets: [
           "Email: Kontakt@gartengespann.de",
+          "To protect addresses from abuse, the website may send no more than 3 emails to the same address within 24 hours.",
           "Phone: +49 163 5036400",
           "Postal address: GARTEN-GESPANN, Goethestraße 51, 56743 Mendig-Niedermendig, Germany",
           "Contact form: available on the website’s Contact page.",

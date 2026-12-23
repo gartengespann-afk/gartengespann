@@ -60,6 +60,13 @@ function smtp_reserve_daily_send(string $to): void
 
     $pdo = api_db();
     $statement = $pdo->prepare(
+        'DELETE FROM email_send_limits
+         WHERE email = :email
+           AND window_started_at <= DATE_SUB(NOW(), INTERVAL 24 HOUR)'
+    );
+    $statement->execute(['email' => $email]);
+
+    $statement = $pdo->prepare(
         'INSERT INTO email_send_limits (email, window_started_at, sent_count)
          VALUES (:email, NOW(), 0)
          ON DUPLICATE KEY UPDATE email = VALUES(email)'

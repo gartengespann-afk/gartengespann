@@ -70,6 +70,7 @@ const CONTENT: Record<Lang, Content> = {
         title: "4. Besoin d'aide",
         bullets: [
           "Vous ne trouvez pas l'e-mail ? Vérifiez vos courriers indésirables.",
+          "Pour protéger les adresses contre les abus, le site peut envoyer au maximum 3 e-mails à la même adresse sur 24 heures. Si cette limite est atteinte, contactez-nous pour recevoir une assistance.",
           "Pour toute question, contactez-nous à Kontakt@gartengespann.de.",
         ],
       },
@@ -115,6 +116,7 @@ const CONTENT: Record<Lang, Content> = {
         title: "4. Hilfe",
         bullets: [
           "E-Mail nicht gefunden? Prüfen Sie Ihren Spam-Ordner.",
+          "Zum Schutz vor Missbrauch kann die Website höchstens 3 E-Mails an dieselbe Adresse innerhalb von 24 Stunden senden. Wenn diese Grenze erreicht ist, kontaktieren Sie uns für Unterstützung.",
           "Bei Fragen kontaktieren Sie uns unter Kontakt@gartengespann.de.",
         ],
       },
@@ -160,6 +162,7 @@ const CONTENT: Record<Lang, Content> = {
         title: "4. Need help?",
         bullets: [
           "Cannot find the email? Check your spam folder.",
+          "To protect addresses from abuse, the website may send no more than 3 emails to the same address within 24 hours. If this limit is reached, contact us for assistance.",
           "For any question, contact us at Kontakt@gartengespann.de.",
         ],
       },

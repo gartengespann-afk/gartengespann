@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/widerruf")({
   head: () => ({
@@ -41,6 +42,7 @@ const INITIAL_FORM: WithdrawalForm = {
 
 function WithdrawalPage() {
   const { csrfToken, loading: authLoading, error: authError } = useAuth();
+  const { t } = useLang();
   const [form, setForm] = useState<WithdrawalForm>(INITIAL_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -61,10 +63,7 @@ function WithdrawalPage() {
     setSubmitSuccess(false);
 
     if (!csrfToken) {
-      setSubmitError(
-        authError ??
-          "Die sichere Sitzung konnte nicht geöffnet werden. Bitte laden Sie die Seite neu.",
-      );
+      setSubmitError(authError ?? t("withdrawalSessionError"));
       return;
     }
 
@@ -85,11 +84,7 @@ function WithdrawalPage() {
       setForm(INITIAL_FORM);
       setSubmitSuccess(true);
     } catch (cause: unknown) {
-      setSubmitError(
-        cause instanceof Error
-          ? cause.message
-          : "Ihre Widerrufserklärung konnte nicht gesendet werden.",
-      );
+      setSubmitError(cause instanceof Error ? cause.message : t("withdrawalGenericError"));
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);
@@ -101,13 +96,12 @@ function WithdrawalPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-      <PageHeader title="Vertrag widerrufen" />
+      <PageHeader title={t("withdrawalTitle")} />
 
       <main className="container mx-auto flex-1 px-4 py-8 md:py-12">
         <div className="mx-auto max-w-2xl rounded-2xl border bg-card p-5 shadow-sm sm:p-8">
           <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
-            Bitte geben Sie Ihre Daten und die Bestellnummer an. Sie können auch eine teilweise
-            Rücksendung anfordern, indem Sie die betreffenden Artikel unten nennen.
+            {t("withdrawalDescription")}
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -117,8 +111,7 @@ function WithdrawalPage() {
                   role="status"
                   className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-900"
                 >
-                  Ihre Widerrufserklärung wurde erfolgreich übermittelt. Eine Bestätigung wurde an
-                  Ihre E-Mail-Adresse gesendet.
+                  {t("withdrawalSuccess")}
                 </p>
               )}
               {submitError && (
@@ -133,7 +126,7 @@ function WithdrawalPage() {
 
             <div className="space-y-2">
               <Label htmlFor="withdrawal-name" className="text-sm md:text-base">
-                Name
+                {t("withdrawalName")}
               </Label>
               <Input
                 id="withdrawal-name"
@@ -148,7 +141,7 @@ function WithdrawalPage() {
 
             <div className="space-y-2">
               <Label htmlFor="withdrawal-order" className="text-sm md:text-base">
-                Bestellnummer
+                {t("withdrawalOrderNumber")}
               </Label>
               <Input
                 id="withdrawal-order"
@@ -164,7 +157,7 @@ function WithdrawalPage() {
 
             <div className="space-y-2">
               <Label htmlFor="withdrawal-email" className="text-sm md:text-base">
-                E-Mail für die Bestätigung
+                {t("withdrawalEmail")}
               </Label>
               <Input
                 id="withdrawal-email"
@@ -180,7 +173,7 @@ function WithdrawalPage() {
 
             <div className="space-y-2">
               <Label htmlFor="withdrawal-articles" className="text-sm md:text-base">
-                Betroffene Artikel (optional)
+                {t("withdrawalArticles")}
               </Label>
               <Textarea
                 id="withdrawal-articles"
@@ -189,11 +182,9 @@ function WithdrawalPage() {
                 onChange={handleChange}
                 rows={5}
                 maxLength={4000}
-                placeholder="Bei teilweisem Widerruf: Artikel oder Produktnamen angeben"
+                placeholder={t("withdrawalArticlesPlaceholder")}
               />
-              <p className="text-xs text-muted-foreground">
-                Leer lassen, wenn Sie die gesamte Bestellung widerrufen möchten.
-              </p>
+              <p className="text-xs text-muted-foreground">{t("withdrawalArticlesHint")}</p>
             </div>
 
             <Button
@@ -202,7 +193,7 @@ function WithdrawalPage() {
               size="lg"
               className="w-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
             >
-              {isSubmitting ? "Wird gesendet…" : "Widerruf bestätigen"}
+              {isSubmitting ? t("withdrawalSending") : t("withdrawalSubmit")}
             </Button>
           </form>
         </div>

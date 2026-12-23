@@ -61,6 +61,26 @@ const DICT = {
     legalNotice: "Impressum",
     returnsAndRefunds: "Rückgaben und Erstattungen",
     termsOfSale: "Verkaufsbedingungen",
+    withdrawalLink: "Vertrag widerrufen",
+    withdrawalTitle: "Vertrag widerrufen",
+    withdrawalDescription:
+      "Bitte geben Sie Ihre Daten und die Bestellnummer an. Sie können auch eine teilweise Rücksendung anfordern, indem Sie die betreffenden Artikel unten nennen.",
+    withdrawalSessionError:
+      "Die sichere Sitzung konnte nicht geöffnet werden. Bitte laden Sie die Seite neu.",
+    withdrawalSuccess:
+      "Ihre Widerrufserklärung wurde erfolgreich übermittelt. Eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet.",
+    withdrawalGenericError:
+      "Ihre Widerrufserklärung konnte nicht gesendet werden.",
+    withdrawalName: "Name",
+    withdrawalOrderNumber: "Bestellnummer",
+    withdrawalEmail: "E-Mail für die Bestätigung",
+    withdrawalArticles: "Betroffene Artikel (optional)",
+    withdrawalArticlesPlaceholder:
+      "Bei teilweisem Widerruf: Artikel oder Produktnamen angeben",
+    withdrawalArticlesHint:
+      "Leer lassen, wenn Sie die gesamte Bestellung widerrufen möchten.",
+    withdrawalSending: "Wird gesendet…",
+    withdrawalSubmit: "Widerruf bestätigen",
     paymentMethods: "Zahlungsmethoden",
     menu: "Menü",
     allRightsReserved: "Alle Rechte vorbehalten",
@@ -308,6 +328,26 @@ const DICT = {
     legalNotice: "Avis juridique",
     returnsAndRefunds: "Retours et remboursements",
     termsOfSale: "Conditions de vente",
+    withdrawalLink: "Rétractation du contrat",
+    withdrawalTitle: "Rétractation du contrat",
+    withdrawalDescription:
+      "Veuillez renseigner vos coordonnées et votre numéro de commande. Vous pouvez aussi demander une rétractation partielle en indiquant les articles concernés ci-dessous.",
+    withdrawalSessionError:
+      "La session sécurisée n’a pas pu être ouverte. Veuillez actualiser la page.",
+    withdrawalSuccess:
+      "Votre demande de rétractation a été envoyée avec succès. Une confirmation a été envoyée à votre adresse e-mail.",
+    withdrawalGenericError:
+      "Votre demande de rétractation n’a pas pu être envoyée.",
+    withdrawalName: "Nom",
+    withdrawalOrderNumber: "Numéro de commande",
+    withdrawalEmail: "E-mail pour la confirmation",
+    withdrawalArticles: "Articles concernés (facultatif)",
+    withdrawalArticlesPlaceholder:
+      "Pour une rétractation partielle : indiquez les articles ou noms de produits",
+    withdrawalArticlesHint:
+      "Laissez ce champ vide si vous souhaitez rétracter la totalité de la commande.",
+    withdrawalSending: "Envoi en cours…",
+    withdrawalSubmit: "Confirmer la rétractation",
     paymentMethods: "Mode de paiement",
     menu: "Menu",
     allRightsReserved: "Tous droits réservés",
@@ -555,6 +595,26 @@ const DICT = {
     legalNotice: "Legal notice",
     returnsAndRefunds: "Returns and refunds",
     termsOfSale: "Terms of sale",
+    withdrawalLink: "Cancel contract",
+    withdrawalTitle: "Cancel contract",
+    withdrawalDescription:
+      "Please enter your details and order number. You can also request a partial cancellation by listing the affected items below.",
+    withdrawalSessionError:
+      "The secure session could not be opened. Please refresh the page.",
+    withdrawalSuccess:
+      "Your cancellation request has been submitted successfully. A confirmation has been sent to your email address.",
+    withdrawalGenericError:
+      "Your cancellation request could not be sent.",
+    withdrawalName: "Name",
+    withdrawalOrderNumber: "Order number",
+    withdrawalEmail: "Email for confirmation",
+    withdrawalArticles: "Affected items (optional)",
+    withdrawalArticlesPlaceholder:
+      "For a partial cancellation: enter the items or product names",
+    withdrawalArticlesHint:
+      "Leave this blank if you want to cancel the entire order.",
+    withdrawalSending: "Sending…",
+    withdrawalSubmit: "Confirm cancellation",
     paymentMethods: "Payment methods",
     menu: "Menu",
     allRightsReserved: "All rights reserved",

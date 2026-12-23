@@ -35,9 +35,9 @@ export function Footer() {
             <li>
               <Link
                 to="/widerruf"
-                className="inline-block py-1 text-sm font-semibold text-white underline decoration-2 underline-offset-4 hover:text-white"
+                className="inline-block py-1 text-sm font-semibold text-white hover:text-white"
               >
-                Vertrag widerrufen
+                {t("withdrawalLink")}
               </Link>
             </li>
             <li><a href="/terms" className="transition-opacity hover:opacity-100">{t("termsOfSale")}</a></li>

@@ -142,6 +142,20 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   KEY idx_contact_messages_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS withdrawal_requests (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  order_id BIGINT UNSIGNED NOT NULL,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  articles TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_withdrawal_requests_order (order_id),
+  KEY idx_withdrawal_requests_created_at (created_at),
+  CONSTRAINT fk_withdrawal_requests_order
+    FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Données de démonstration ; mot de passe du compte : password
 INSERT IGNORE INTO users (id, first_name, last_name, email, password_hash)
 VALUES (1, 'Camille', 'Martin', 'test@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.');

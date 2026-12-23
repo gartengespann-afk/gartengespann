@@ -32,6 +32,14 @@ export function Footer() {
             <li><a href="/delivery" className="transition-opacity hover:opacity-100">{t("deliveryInfo")}</a></li>
             <li><a href="/legal" className="transition-opacity hover:opacity-100">{t("legalNotice")}</a></li>
             <li><a href="/returns" className="transition-opacity hover:opacity-100">{t("returnsAndRefunds")}</a></li>
+            <li>
+              <Link
+                to="/widerruf"
+                className="inline-block py-1 text-sm font-semibold text-white underline decoration-2 underline-offset-4 hover:text-white"
+              >
+                Vertrag widerrufen
+              </Link>
+            </li>
             <li><a href="/terms" className="transition-opacity hover:opacity-100">{t("termsOfSale")}</a></li>
             <li><a href="/payment" className="transition-opacity hover:opacity-100">{t("paymentMethods")}</a></li>
           </ul>

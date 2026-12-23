@@ -72,6 +72,8 @@ const DICT = {
     withdrawalGenericError:
       "Ihre Widerrufserklärung konnte nicht gesendet werden.",
     withdrawalName: "Name",
+    withdrawalNameHint:
+      "Geben Sie exakt den vollständigen Namen ein, der bei der Bestellung verwendet wurde.",
     withdrawalOrderNumber: "Bestellnummer",
     withdrawalEmail: "E-Mail für die Bestätigung",
     withdrawalArticles: "Betroffene Artikel (optional)",
@@ -339,6 +341,8 @@ const DICT = {
     withdrawalGenericError:
       "Votre demande de rétractation n’a pas pu être envoyée.",
     withdrawalName: "Nom",
+    withdrawalNameHint:
+      "Saisissez exactement le nom complet utilisé lors de la commande.",
     withdrawalOrderNumber: "Numéro de commande",
     withdrawalEmail: "E-mail pour la confirmation",
     withdrawalArticles: "Articles concernés (facultatif)",
@@ -606,6 +610,8 @@ const DICT = {
     withdrawalGenericError:
       "Your cancellation request could not be sent.",
     withdrawalName: "Name",
+    withdrawalNameHint:
+      "Enter exactly the full name used when placing the order.",
     withdrawalOrderNumber: "Order number",
     withdrawalEmail: "Email for confirmation",
     withdrawalArticles: "Affected items (optional)",

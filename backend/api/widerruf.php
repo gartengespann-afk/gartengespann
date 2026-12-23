@@ -65,6 +65,11 @@ try {
         api_json(['message' => 'Bestellnummer und E-Mail-Adresse stimmen nicht überein.'], 404);
     }
 
+    if ($name !== (string) $order['full_name']) {
+        $pdo->rollBack();
+        api_json(['message' => 'Der Name stimmt nicht mit dem Namen der Bestellung überein.'], 422);
+    }
+
     $insert = $pdo->prepare(
         'INSERT INTO withdrawal_requests (order_id, name, email, articles)
          VALUES (:order_id, :name, :email, :articles)'

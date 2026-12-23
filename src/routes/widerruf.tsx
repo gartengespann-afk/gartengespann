@@ -137,6 +137,7 @@ function WithdrawalPage() {
                 required
                 maxLength={150}
               />
+              <p className="text-xs text-muted-foreground">{t("withdrawalNameHint")}</p>
             </div>
 
             <div className="space-y-2">

@@ -21,6 +21,7 @@ export default defineConfig({
     }),
     nitro({
       preset: "node-server",
+      serverDir: "server",
       routeRules: {
         "/assets/**": {
           headers: {

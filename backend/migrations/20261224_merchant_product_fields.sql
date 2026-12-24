@@ -1,0 +1,5 @@
+ALTER TABLE products
+  ADD COLUMN brand VARCHAR(255) NULL AFTER name_en,
+  ADD COLUMN gtin VARCHAR(14) NULL AFTER brand,
+  ADD COLUMN mpn VARCHAR(255) NULL AFTER gtin,
+  ADD COLUMN merchant_condition VARCHAR(20) NULL AFTER mpn;

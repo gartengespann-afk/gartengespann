@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { apiRequest } from "@/lib/api";
 import type { Product } from "@/lib/data";
+import { normalizeProductMedia } from "@/lib/product-media";
 
 type ProductsContextValue = {
   products: Product[];
@@ -24,7 +25,7 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
     apiRequest<{ products: Product[] }>("/api/products.php")
       .then(({ products: loadedProducts }) => {
         if (!active) return;
-        setProducts(loadedProducts);
+        setProducts(normalizeProductMedia(loadedProducts));
         setError(null);
       })
       .catch((cause: unknown) => {

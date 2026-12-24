@@ -10,9 +10,6 @@ CREATE TABLE IF NOT EXISTS bank_settings (
   CONSTRAINT chk_bank_settings_id CHECK (id = 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT IGNORE INTO bank_settings (id, account_holder, iban, bic, bank_name)
-VALUES (1, 'Jean Exemple', 'DE00000000000000000000', 'EXAMPLEDE', 'Banque Exemple');
-
 -- Jeton privé permettant de télécharger le Bestellbeleg depuis le lien de l'e-mail.
 ALTER TABLE orders
   ADD COLUMN receipt_token VARCHAR(64) NULL AFTER status,

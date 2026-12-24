@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useCallback, useRef, useMemo, type FormEvent } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -9,12 +9,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCart } from "@/lib/cart";
 import { useFavorites } from "@/lib/favorites";
 import { useAuth } from "@/lib/auth";
-import { useProducts } from "@/lib/products";
 import { apiRequest } from "@/lib/api";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ProductImage } from "@/components/site/ProductImage";
 import { useLang, pickName, pickDesc, pickSubtitle } from "@/lib/i18n";
-import { productHasWarranty, categories as allCategories, products as allProducts, type Product } from "@/lib/data";
+import { productHasWarranty, categories as allCategories, type Product } from "@/lib/data";
+import { getProducts } from "@/lib/server-products";
+import { toPlainText } from "@/lib/merchant-feed";
 import { toast } from "sonner";
 import {
   ChevronUp,
@@ -70,11 +71,16 @@ function ErrorComponent() {
 }
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }) => ({
-    staticProduct: allProducts.find((p) => p.slug === params.slug) ?? null,
-  }),
+  loader: async ({ params }) => {
+    const products = await getProducts();
+    return {
+      product: products.find((candidate) => candidate.slug === params.slug) ?? null,
+      products,
+    };
+  },
   head: ({ loaderData }) => {
-    const p = loaderData?.staticProduct;
+    const p = loaderData?.product;
+    const origin = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
     const name = (p?.name_de || p?.name_fr || p?.name_en || "Produkt").trim();
     const base = " – GARTEN-GESPANN";
     let title = name + base;
@@ -82,13 +88,49 @@ export const Route = createFileRoute("/product/$slug")({
       const maxName = Math.max(10, 60 - base.length - 1);
       title = name.slice(0, maxName).trimEnd() + "…" + base;
     }
-    const rawDesc = (p?.description_de || p?.description_fr || p?.description_en || "")
-      .replace(/<[^>]*>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
+    const rawDesc = toPlainText(p?.description_de || p?.description_fr || p?.description_en || "");
     let description = rawDesc || `Entdecken Sie ${name}: Eigenschaften, Preis und Produktdetails bei GARTEN-GESPANN.`;
     if (description.length > 155) description = description.slice(0, 152).trimEnd() + "...";
-    return { meta: [{ title }, { name: "description", content: description }] };
+    const scripts = p && origin
+      ? [
+          {
+          type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Product",
+              name,
+              description,
+              sku: p.id,
+              ...(p.image_url ? { image: new URL(p.image_url, origin).toString() } : {}),
+              ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+              ...(p.gtin ? { gtin: p.gtin } : {}),
+              ...(p.mpn ? { mpn: p.mpn } : {}),
+              offers: {
+                "@type": "Offer",
+                url: new URL(`/product/${encodeURIComponent(p.slug)}`, origin).toString(),
+                priceCurrency: "EUR",
+                price: p.price_eur.toFixed(2),
+                availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                ...(p.condition
+                  ? {
+                      itemCondition:
+                        p.condition === "new"
+                          ? "https://schema.org/NewCondition"
+                          : p.condition === "used"
+                            ? "https://schema.org/UsedCondition"
+                            : "https://schema.org/RefurbishedCondition",
+                    }
+                  : {}),
+              },
+            }),
+          },
+        ]
+      : undefined;
+
+    return {
+      meta: [{ title }, { name: "description", content: description }],
+      scripts,
+    };
   },
   component: ProductPage,
   notFoundComponent: () => <ProductNotFound />,
@@ -97,10 +139,10 @@ export const Route = createFileRoute("/product/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useParams();
+  const { product, products } = Route.useLoaderData();
   const { add, openCart } = useCart();
   const { slugs: favoriteSlugs, toggle } = useFavorites();
   const { csrfToken, user, loading: authLoading, error: authError } = useAuth();
-  const { products, loading: productsLoading, error: productsError } = useProducts();
   const { t, lang } = useLang();
   const [qty, setQty] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -125,8 +167,6 @@ function ProductPage() {
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
   const [reviewSubmitError, setReviewSubmitError] = useState<string | null>(null);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
-
-  const product = products.find((candidate) => candidate.slug === slug);
 
   const similarProducts = product?.category_id
     ? products
@@ -187,20 +227,6 @@ function ProductPage() {
     }
   }, [authError, authLoading, csrfToken]);
 
-  if (productsError) {
-    return <ProductError message={productsError} />;
-  }
-  if (productsLoading) {
-    return (
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <p role="status" className="container mx-auto flex-1 px-4 py-16 text-center text-muted-foreground">
-          {t("loadingProducts")}
-        </p>
-        <Footer />
-      </div>
-    );
-  }
   if (!product) {
     return <ProductNotFound />;
   }

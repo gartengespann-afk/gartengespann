@@ -17,7 +17,6 @@ CREATE TABLE IF NOT EXISTS users (
   UNIQUE KEY uq_users_email (email),
   KEY idx_users_created_at (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 CREATE TABLE IF NOT EXISTS products (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   slug VARCHAR(190) NOT NULL,
@@ -164,29 +163,3 @@ CREATE TABLE IF NOT EXISTS email_send_limits (
   PRIMARY KEY (email),
   CONSTRAINT chk_email_send_limits_count CHECK (sent_count <= 3)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Données de démonstration ; mot de passe du compte : password
-INSERT IGNORE INTO users (id, first_name, last_name, email, password_hash)
-VALUES (1, 'Camille', 'Martin', 'test@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.');
-
-INSERT IGNORE INTO products (id, slug, name, description, price_eur, image_url, stock) VALUES
-  (1, 'remorque-exemple', 'Remorque de jardin', 'Produit de démonstration pour tester le catalogue.', 749.90, '/trailer.webp', 12),
-  (2, 'tondeuse-exemple', 'Tondeuse de jardin', 'Produit de démonstration pour tester le panier.', 399.00, '/hero-lawn-mower.webp', 8);
-
-INSERT IGNORE INTO orders (id, user_id, email, full_name, address, city, postal_code, country, status, total_eur)
-VALUES (1, 1, 'test@example.com', 'Camille Martin', '1 rue du Jardin', 'Paris', '75001', 'France', 'paid', 749.90);
-
-INSERT IGNORE INTO order_items (order_id, product_id, product_name, unit_price_eur, quantity)
-VALUES (1, 1, 'Remorque de jardin', 749.90, 1);
-
-INSERT IGNORE INTO invoices (order_id, invoice_number, status, total_eur, issued_at)
-VALUES (1, 'FAC-2026-0001', 'paid', 749.90, CURRENT_TIMESTAMP);
-
-INSERT IGNORE INTO bank_settings (id, account_holder, iban, bic, bank_name)
-VALUES (1, 'Jean Exemple', 'DE00000000000000000000', 'EXAMPLEDE', 'Banque Exemple');
-
-INSERT IGNORE INTO cart_items (user_id, product_id, quantity)
-VALUES (1, 2, 1);
-
-INSERT IGNORE INTO favorites (user_id, product_id)
-VALUES (1, 1);

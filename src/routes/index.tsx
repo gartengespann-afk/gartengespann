@@ -4,7 +4,6 @@ import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Footer } from "@/components/site/Footer";
 import { ProductCard } from "@/components/site/ProductCard";
-import { Testimonials } from "@/components/site/Testimonials";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLang, pickName } from "@/lib/i18n";
@@ -203,7 +202,6 @@ function Index() {
         </div>
       </section>
 
-      <Testimonials />
       <Footer />
     </div>
   );

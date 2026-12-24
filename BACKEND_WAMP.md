@@ -9,7 +9,7 @@ Ce projet utilise une API PHP minimale dans `backend/api` pour se connecter à M
 3. Pour une nouvelle installation uniquement, importez `database.sql`. Le script crée les tables manquantes, mais ne supprime pas les données existantes. Si des données sont déjà présentes, l'administrateur, le catalogue et la commande de démonstration ne sont pas réinsérés.
 4. Pour une base déjà utilisée, ne réimportez pas `database.sql` ; appliquez les migrations décrites ci-dessous, puis ajoutez seulement les données initiales indispensables qui manquent encore.
 
-Le compte de démonstration est `test@example.com`, mot de passe `password`. Changez-le ou supprimez-le avant toute utilisation réelle.
+L'installation initiale ne crée aucun compte de démonstration.
 
 ## 2. Configurer les accès
 

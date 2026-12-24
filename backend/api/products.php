@@ -9,10 +9,25 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
 }
 
 try {
-    $statement = api_db()->query(
+    $pdo = api_db();
+    $columns = [];
+    foreach ($pdo->query('SHOW COLUMNS FROM products')->fetchAll() as $column) {
+        $columns[(string) $column['Field']] = true;
+    }
+
+    $optionalColumns = array_values(array_filter(
+        ['brand', 'gtin', 'mpn', 'merchant_condition'],
+        static fn(string $column): bool => isset($columns[$column])
+    ));
+    $optionalSelect = $optionalColumns === []
+        ? ''
+        : ', ' . implode(', ', $optionalColumns);
+
+    $statement = $pdo->query(
         'SELECT id, external_id, slug, category_id, name_de, name_fr, name_en,
                 subtitle_de, subtitle_fr, subtitle_en, description_de, description_fr, description_en,
-                price_eur, image_url, gallery, is_hot, stock, created_at, updated_at
+                price_eur, image_url, gallery, is_hot, stock, created_at, updated_at'
+        . $optionalSelect . '
          FROM products
          WHERE is_active = 1 AND external_id IS NOT NULL
          ORDER BY created_at ASC, id ASC'
@@ -20,7 +35,7 @@ try {
     $products = [];
     foreach ($statement->fetchAll() as $row) {
         $gallery = json_decode((string) ($row['gallery'] ?? '[]'), true, 512, JSON_THROW_ON_ERROR);
-        $products[] = [
+        $product = [
             'id' => $row['external_id'],
             'slug' => $row['slug'],
             'category_id' => $row['category_id'],
@@ -41,6 +56,13 @@ try {
             'created_at' => $row['created_at'],
             'updated_at' => $row['updated_at'],
         ];
+        foreach ($optionalColumns as $column) {
+            $value = trim((string) ($row[$column] ?? ''));
+            if ($value !== '') {
+                $product[$column === 'merchant_condition' ? 'condition' : $column] = $value;
+            }
+        }
+        $products[] = $product;
     }
 
     api_json(['products' => $products]);

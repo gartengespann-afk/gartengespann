@@ -20,6 +20,10 @@ export type Product = {
   description_de: string | null
   description_fr: string | null
   description_en: string | null
+  brand?: string | null
+  gtin?: string | null
+  mpn?: string | null
+  condition?: "new" | "used" | "refurbished" | null
   price_eur: number
   image_url: string | null
   gallery: string[]

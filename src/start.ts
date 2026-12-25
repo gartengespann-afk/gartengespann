@@ -17,7 +17,15 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+const productCacheMiddleware = createMiddleware().server(async ({ next, pathname }) => {
+  const result = await next();
+  if (pathname.startsWith("/product/")) {
+    result.response.headers.set("Cache-Control", "no-store");
+  }
+  return result;
+});
+
 export const startInstance = createStart(() => ({
   functionMiddleware: [],
-  requestMiddleware: [errorMiddleware],
+  requestMiddleware: [productCacheMiddleware, errorMiddleware],
 }));

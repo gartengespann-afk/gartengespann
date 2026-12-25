@@ -43,6 +43,15 @@ function conditionField(value: Product["condition"]): string {
     : "";
 }
 
+function yesNoField(
+  name: "identifier_exists" | "is_bundle",
+  value: boolean | null | undefined,
+): string {
+  return value === null || value === undefined
+    ? ""
+    : `      <g:${name}>${value ? "yes" : "no"}</g:${name}>\n`;
+}
+
 export function buildMerchantFeed(products: Product[], origin: string): string {
   const items = products
     .filter((product) => product.name_de?.trim() && product.description_de?.trim())
@@ -68,6 +77,8 @@ export function buildMerchantFeed(products: Product[], origin: string): string {
         optionalField("brand", product.brand),
         optionalField("gtin", product.gtin),
         optionalField("mpn", product.mpn),
+        yesNoField("identifier_exists", product.identifier_exists),
+        yesNoField("is_bundle", product.is_bundle),
         "    </item>",
       ]
         .filter(Boolean)

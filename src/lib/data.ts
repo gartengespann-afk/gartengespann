@@ -24,6 +24,8 @@ export type Product = {
   gtin?: string | null
   mpn?: string | null
   condition?: "new" | "used" | "refurbished" | null
+  identifier_exists?: boolean | null
+  is_bundle?: boolean | null
   price_eur: number
   image_url: string | null
   gallery: string[]

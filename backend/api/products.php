@@ -16,7 +16,7 @@ try {
     }
 
     $optionalColumns = array_values(array_filter(
-        ['brand', 'gtin', 'mpn', 'merchant_condition'],
+        ['brand', 'gtin', 'mpn', 'merchant_condition', 'identifier_exists', 'is_bundle'],
         static fn(string $column): bool => isset($columns[$column])
     ));
     $optionalSelect = $optionalColumns === []
@@ -57,6 +57,14 @@ try {
             'updated_at' => $row['updated_at'],
         ];
         foreach ($optionalColumns as $column) {
+            if ($column === 'identifier_exists' || $column === 'is_bundle') {
+                if ($row[$column] === null) {
+                    continue;
+                }
+                $product[$column] = ((int) $row[$column]) === 1;
+                continue;
+            }
+
             $value = trim((string) ($row[$column] ?? ''));
             if ($value !== '') {
                 $product[$column === 'merchant_condition' ? 'condition' : $column] = $value;
